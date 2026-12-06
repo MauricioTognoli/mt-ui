@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "mt-ui",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "mt-button",
+      "type": "registry:ui",
+      "title": "MT Button",
+      "description": "Botón accesible con variantes default y outline, tamaños default y sm, y foco visible con teclado.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/mt-ui/mt-button.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "mt-dialog",
+      "type": "registry:ui",
+      "title": "MT Dialog",
+      "description": "Diálogo modal accesible basado en Radix Dialog, con portal y overlay incluidos.",
+      "dependencies": ["@radix-ui/react-dialog"],
+      "registryDependencies": ["utils"],
+      "files": [
+        { "path": "src/registry/mt-ui/mt-dialog.tsx", "type": "registry:ui" }
+      ]
+    }
+  ]
+}
