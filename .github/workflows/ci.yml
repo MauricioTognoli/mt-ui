@@ -36,11 +36,29 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
-      - name: Build
+      - name: Registry, tema y build de producción
         run: pnpm build
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
 
+      - name: Site test
+        run: pnpm test:site
+
       - name: Consumer integration test
-        run: pnpm test:consumer
+        run: pnpm test:consumer --no-registry-build
+
+      - name: Upload Playwright evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-evidence
+          path: |
+            test-results/site/**/*.png
+            test-results/site/**/trace.zip
+            test-results/site/**/error-context.md
+            test-results/consumer/**/*.png
+            test-results/consumer/**/trace.zip
+            test-results/consumer/**/error-context.md
+          if-no-files-found: ignore
+          retention-days: 7

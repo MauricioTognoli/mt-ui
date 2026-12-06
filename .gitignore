@@ -8,3 +8,4 @@ next-env.d.ts
 /public/r/
 test-results
 playwright-report
+/src/styles/mt-theme.generated.css

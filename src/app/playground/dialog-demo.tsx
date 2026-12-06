@@ -26,7 +26,7 @@ export function DialogDemo() {
           <input
             id="dialog-demo-name"
             defaultValue="Mauricio"
-            className="h-9 rounded-md border bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="h-9 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           />
         </div>
         <DialogClose asChild>

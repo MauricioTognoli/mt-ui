@@ -38,6 +38,27 @@ export default function Page() {
         <output data-testid="submitters">{submitters.join(",")}</output>
       </form>
 
+      <section data-testid="probes" className="flex flex-wrap items-center gap-3">
+        <span data-testid="probe-success" className="bg-mt-success p-2 text-mt-success-foreground">
+          Éxito
+        </span>
+        <span data-testid="probe-warning" className="bg-mt-warning p-2 text-mt-warning-foreground">
+          Aviso
+        </span>
+        <span data-testid="probe-info" className="bg-mt-info p-2 text-mt-info-foreground">
+          Info
+        </span>
+        <span data-testid="probe-secondary" className="bg-secondary p-2 text-secondary-foreground">
+          Secundario
+        </span>
+        <span data-testid="radius-xs" className="rounded-xs bg-muted p-3" />
+        <span data-testid="radius-sm" className="rounded-sm bg-muted p-3" />
+        <span data-testid="radius-md" className="rounded-md bg-muted p-3" />
+        <span data-testid="radius-lg" className="rounded-lg bg-muted p-3" />
+        <span data-testid="radius-xl" className="rounded-xl bg-muted p-3" />
+        <span data-testid="radius-2xl" className="rounded-2xl bg-muted p-3" />
+      </section>
+
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="outline">Editar nombre</Button>
