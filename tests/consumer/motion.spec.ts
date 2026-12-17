@@ -254,13 +254,20 @@ test.describe("comportamiento del diálogo con animaciones activas", () => {
     await trigger(page).click();
     await expect(dialogOf(page)).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe("hidden");
-    expect(await page.locator("main").getAttribute("aria-hidden")).toBe("true");
+    // Radix hides the background subtree, which may include a React mount node.
+    const hiddenBackground = () => page.locator("main").evaluate(
+      (main) => main.closest('[aria-hidden="true"]') !== null,
+    );
+    await expect.poll(hiddenBackground).toBe(true);
+    await expect(page.getByRole("main")).toHaveCount(0);
+    await expect(page.getByRole("dialog")).toHaveCount(1);
     expect(await page.evaluate(() => getComputedStyle(document.body).pointerEvents)).toBe("none");
 
     await page.keyboard.press("Escape");
     await expect(dialogOf(page)).toBeHidden();
     await expect.poll(async () => page.evaluate(() => getComputedStyle(document.body).overflow)).toBe(initial.overflow);
-    expect(await page.locator("main").getAttribute("aria-hidden")).toBeNull();
+    await expect.poll(hiddenBackground).toBe(false);
+    await expect(page.getByRole("main")).toBeVisible();
     expect(await page.evaluate(() => getComputedStyle(document.body).pointerEvents)).not.toBe("none");
     expect(await page.evaluate(() => document.body.children.length)).toBe(initial.children);
     await page.getByRole("button", { name: "Enviar", exact: true }).click();

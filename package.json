@@ -3,16 +3,26 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@10.22.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
   "scripts": {
     "predev": "pnpm registry:build",
     "dev": "next dev",
+    "prelint": "pnpm catalog:generate",
     "lint": "eslint .",
+    "pretypecheck": "pnpm catalog:generate",
     "typecheck": "tsc --noEmit",
+    "catalog:generate": "node scripts/generate-catalog.mjs",
     "theme:generate": "node scripts/generate-theme-css.mjs",
-    "registry:build": "pnpm theme:generate && shadcn build",
-    "build": "pnpm registry:build && pnpm test:theme && next build",
+    "registry:build": "pnpm catalog:generate && pnpm theme:generate && node scripts/build-registry.mjs && pnpm llms:generate",
+    "build": "pnpm registry:build && pnpm test:theme && pnpm test:catalog --no-drafts && pnpm test:llms && next build",
     "start": "next start",
+    "llms:generate": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-llms.mjs",
+    "test:llms": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-llms.mjs",
     "test:theme": "node scripts/test-theme.mjs",
+    "test:catalog": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-catalog.mjs",
+    "test:consumer:vite": "node scripts/test-consumer.mjs --vite",
     "test:consumer": "node scripts/test-consumer.mjs",
     "test:site": "node scripts/test-site.mjs"
   },

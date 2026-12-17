@@ -9,3 +9,7 @@ next-env.d.ts
 test-results
 playwright-report
 /src/styles/mt-theme.generated.css
+/src/catalog/generated/
+/public/llms.txt
+/public/llms-full.txt
+/public/llms/

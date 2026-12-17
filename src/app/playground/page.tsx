@@ -1,3 +1,4 @@
+import { SiteSearch } from "@/components/catalog/site-search";
 import Link from "next/link";
 
 import { ThemeSwitcher } from "@/components/theme-switcher";
@@ -12,6 +13,7 @@ export default function PlaygroundPage() {
       <header className="flex flex-col gap-3">
         <h1 className="text-3xl font-semibold tracking-tight">Playground</h1>
         <ThemeSwitcher />
+        <SiteSearch />
         <Link
           href="/playground/foundations"
           className="w-fit rounded-xs text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -19,6 +21,15 @@ export default function PlaygroundPage() {
           Foundations →
         </Link>
       </header>
+
+      <section className="grid gap-2">
+        <h2 className="font-medium">Configurador de componentes</h2>
+        <p>Elegí un componente y abrí Playground en su ficha para editar las propiedades y copiar el JSX.</p>
+        <div className="flex gap-4">
+          <Link className="underline focus-visible:outline-2 focus-visible:outline-ring" href="/components/button#examples">Configurar Button</Link>
+          <Link className="underline focus-visible:outline-2 focus-visible:outline-ring" href="/components/dialog#examples">Configurar Dialog</Link>
+        </div>
+      </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium text-muted-foreground">Instalación</h2>

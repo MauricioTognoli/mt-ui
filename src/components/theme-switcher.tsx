@@ -3,18 +3,36 @@
 import * as React from "react";
 import { useTheme } from "next-themes";
 
-const options = [
-  { value: "light", label: "Claro" },
-  { value: "dark", label: "Oscuro" },
-  { value: "system", label: "Sistema" },
-] as const;
+type Locale = "es" | "en";
 
-const effectiveLabels: Record<string, string> = { light: "claro", dark: "oscuro" };
+const copy = {
+  es: {
+    legend: "Tema",
+    options: [
+      { value: "light", label: "Claro" },
+      { value: "dark", label: "Oscuro" },
+      { value: "system", label: "Sistema" },
+    ],
+    effective: "Tema efectivo",
+    resolved: { light: "claro", dark: "oscuro" } as Record<string, string>,
+  },
+  en: {
+    legend: "Theme",
+    options: [
+      { value: "light", label: "Light" },
+      { value: "dark", label: "Dark" },
+      { value: "system", label: "System" },
+    ],
+    effective: "Effective theme",
+    resolved: { light: "light", dark: "dark" } as Record<string, string>,
+  },
+} as const;
 
 const subscribe = () => () => {};
 
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ locale = "es" }: { locale?: Locale }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const text = copy[locale];
   const mounted = React.useSyncExternalStore(
     subscribe,
     () => true,
@@ -23,9 +41,9 @@ export function ThemeSwitcher() {
 
   return (
     <fieldset className="flex flex-wrap items-center gap-3">
-      <legend className="sr-only">Tema</legend>
+      <legend className="sr-only">{text.legend}</legend>
       <div className="inline-flex rounded-md border border-input p-0.5">
-        {options.map((option) => (
+        {text.options.map((option) => (
           <label
             key={option.value}
             className="inline-flex h-8 min-w-20 cursor-pointer items-center justify-center rounded-sm px-3 text-sm font-medium has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
@@ -45,9 +63,9 @@ export function ThemeSwitcher() {
       <output
         data-testid="theme-effective"
         aria-live="polite"
-        className="inline-block min-w-36 text-sm text-muted-foreground"
+        className="inline-block min-w-40 text-sm text-muted-foreground"
       >
-        {mounted && resolvedTheme ? `Tema efectivo: ${effectiveLabels[resolvedTheme]}` : " "}
+        {mounted && resolvedTheme ? `${text.effective}: ${text.resolved[resolvedTheme]}` : " "}
       </output>
     </fieldset>
   );

@@ -34,6 +34,14 @@ for (const theme of themes) {
       });
     }
 
+    test("el buscador abierto no tiene violaciones WCAG 2.2 AA", async ({ page }) => {
+      await presetTheme(page, theme);
+      await visit(page, "/components");
+      await page.keyboard.press("Control+k");
+      await expect(page.getByRole("dialog", { name: "Search" })).toHaveCSS("opacity", "1");
+      expect((await audit(page)).violations).toEqual([]);
+    });
+
     test("el diálogo abierto no tiene violaciones WCAG 2.2 AA", async ({ page }) => {
       await presetTheme(page, theme);
       await visit(page, "/playground");

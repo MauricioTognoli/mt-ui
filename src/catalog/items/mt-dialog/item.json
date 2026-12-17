@@ -1,0 +1,27 @@
+{
+  "status": "published",
+  "category": "overlays",
+  "tags": [
+    "dialog",
+    "modal",
+    "overlay",
+    "accessibility"
+  ],
+  "featured": false,
+  "defaultExample": "default",
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "description": "A modal dialog with a title, a description, a field and a close action."
+    },
+    {
+      "id": "controlled",
+      "title": "Controlled",
+      "description": "Apply or discard a change using local state and native buttons. No Button installation required."
+    }
+  ],
+  "related": [
+    "mt-button"
+  ]
+}

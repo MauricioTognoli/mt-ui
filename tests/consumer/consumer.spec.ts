@@ -57,3 +57,28 @@ test.describe("mt-dialog compuesto con mt-button", () => {
     await expect(trigger).toBeFocused();
   });
 });
+
+test("verifica el HTML inicial y el montaje de React sin errores", async ({ page, request }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  const response = await request.get("/");
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  if (process.env.MT_UI_FRAMEWORK === "vite") {
+    expect(html).toContain('<div id="root"></div>');
+    expect(html).not.toContain("<main");
+  } else {
+    expect(html).toContain("<main");
+    expect(html).toContain("Editar nombre");
+  }
+  await page.reload();
+  await expect(page.locator("main[data-hydrated=true]")).toBeVisible();
+  await page.getByRole("button", { name: "Editar nombre" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  expect(errors).toEqual([]);
+});

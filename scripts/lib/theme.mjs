@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const registryPath = path.join(root, "registry.json");
+import { draftsEnabled, loadSources, publicRegistry } from "./catalog.mjs";
+import { root, registryPath } from "./paths.mjs";
+
+export { root, registryPath };
 export const generatedCssPath = path.join(root, "src", "styles", "mt-theme.generated.css");
 export const themeItemName = "mt-theme";
 
@@ -41,7 +42,7 @@ export async function loadRegistry() {
   return JSON.parse(await readFile(registryPath, "utf8"));
 }
 
-export async function loadTheme() {
+export async function loadTheme({ includeDrafts = draftsEnabled() } = {}) {
   const registry = await loadRegistry();
   const item = registry.items?.find((entry) => entry.name === themeItemName);
   if (!item) throw new Error(`registry.json no define el item ${themeItemName}`);
@@ -52,11 +53,12 @@ export async function loadTheme() {
   if (!theme || !light || !dark) {
     throw new Error(`${themeItemName} debe definir cssVars.theme, cssVars.light y cssVars.dark`);
   }
-  return { registry, item, theme, light, dark };
+  const visibleRegistry = includeDrafts ? registry : publicRegistry(registry, await loadSources());
+  return { registry, visibleRegistry, item, theme, light, dark };
 }
 
 
-function block(selector, entries) {
+export function block(selector, entries) {
   const lines = Object.entries(entries).map(([name, value]) => `  --${name}: ${value};`);
   return `${selector} {\n${lines.join("\n")}\n}`;
 }
@@ -87,8 +89,8 @@ export function componentStyles(registry) {
   return { theme, rules };
 }
 
-export function renderThemeCss({ registry, theme, light, dark }) {
-  const extra = componentStyles(registry);
+export function renderThemeCss({ registry, visibleRegistry = registry, theme, light, dark }) {
+  const extra = componentStyles(visibleRegistry);
   const blocks = [
     block(":root", light),
     block(".dark", dark),

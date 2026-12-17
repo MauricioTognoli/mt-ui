@@ -3,7 +3,37 @@ import path from "node:path";
 
 import { expect, type Page } from "@playwright/test";
 
-export const routes = ["/", "/playground", "/playground/foundations"] as const;
+import { catalog } from "../../src/catalog/generated/catalog";
+import { itemHref, listHref } from "../../src/catalog/lib/routes";
+import { sortItems } from "../../src/catalog/lib/select";
+import type { CatalogItem, ContentKind } from "../../src/catalog/types";
+
+export const siteRoutes = ["/", "/playground", "/playground/foundations"];
+export const categories = catalog.categories;
+export const publicItems = sortItems(
+  catalog.items.filter((item) => item.status !== "draft"),
+  categories,
+);
+
+export function itemsOf(kind: ContentKind): CatalogItem[] {
+  return publicItems.filter((item) => item.kind === kind);
+}
+
+function sample<T>(items: T[]): T[] {
+  return items.length <= 2 ? items : [items[0], items[items.length - 1]];
+}
+
+const firstComponent = itemsOf("component")[0];
+export const catalogRoutes = [
+  listHref("component"),
+  listHref("block"),
+  ...(firstComponent ? [listHref("component", firstComponent.category)] : []),
+  ...sample(itemsOf("component")).map(itemHref),
+  ...sample(itemsOf("block")).map(itemHref),
+];
+
+export const routes = [...siteRoutes, ...catalogRoutes];
+
 export const themes = ["light", "dark"] as const;
 export type Theme = (typeof themes)[number];
 export const storageKey = "mt-ui-theme";
@@ -31,7 +61,7 @@ export function watchErrors(page: Page) {
 }
 
 export async function ready(page: Page) {
-  await expect(page.getByTestId("theme-effective")).toContainText("Tema efectivo");
+  await expect(page.getByTestId("theme-effective")).toContainText(/Tema efectivo|Effective theme/);
 }
 
 export async function visit(page: Page, route: string) {

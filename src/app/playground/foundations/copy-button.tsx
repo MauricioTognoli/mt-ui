@@ -1,33 +1,9 @@
 "use client";
 
+import { copyText } from "@/lib/copy-text";
 import * as React from "react";
 
 type Status = "idle" | "copied" | "error";
-
-function legacyCopy(text: string) {
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.setAttribute("readonly", "");
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.append(area);
-  area.select();
-  const ok = document.execCommand("copy");
-  area.remove();
-  return ok;
-}
-
-async function copyText(text: string) {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      return legacyCopy(text);
-    }
-  }
-  return legacyCopy(text);
-}
 
 export function CopyButton({
   label,

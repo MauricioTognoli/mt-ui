@@ -48,6 +48,9 @@ jobs:
       - name: Consumer integration test
         run: pnpm test:consumer --no-registry-build
 
+      - name: Vite React consumer integration test
+        run: pnpm test:consumer:vite --no-registry-build
+
       - name: Upload Playwright evidence
         if: failure()
         uses: actions/upload-artifact@v4

@@ -13,7 +13,9 @@ const items = ["mt-button", "mt-dialog"];
 const started = Date.now();
 
 const skipRegistryBuild = process.argv.includes("--no-registry-build");
-const evidenceDir = path.join(root, "test-results", "consumer");
+const vite = process.argv.includes("--vite");
+const framework = vite ? "vite" : "next";
+const evidenceDir = path.join(root, "test-results", "consumer", framework);
 let registryServer;
 let workDir;
 
@@ -147,12 +149,20 @@ function assert(condition, message) {
 }
 
 async function buildAndServe(appDir) {
-  const nextBin = path.join(appDir, "node_modules", "next", "dist", "bin", "next");
-  await run(process.execPath, [nextBin, "build"], { cwd: appDir });
+  const bin = vite
+    ? path.join(appDir, "node_modules", "vite", "bin", "vite.js")
+    : path.join(appDir, "node_modules", "next", "dist", "bin", "next");
+  if (vite) {
+    await run(process.execPath, [path.join(appDir, "node_modules", "typescript", "bin", "tsc"), "--noEmit"], { cwd: appDir });
+  }
+  await run(process.execPath, [bin, "build"], { cwd: appDir });
 
   const appPort = await freePort();
   const appUrl = `http://127.0.0.1:${appPort}`;
-  const server = startServer(process.execPath, [nextBin, "start", "-p", String(appPort), "-H", "127.0.0.1"], { cwd: appDir });
+  const args = vite
+    ? ["preview", "--host", "127.0.0.1", "--port", String(appPort), "--strictPort"]
+    : ["start", "-p", String(appPort), "-H", "127.0.0.1"];
+  const server = startServer(process.execPath, [bin, ...args], { cwd: appDir });
   await waitForUrl(appUrl, 60_000);
   log(`Consumidora servida en ${appUrl}`);
   return { server, appUrl };
@@ -182,7 +192,14 @@ async function main() {
 
   workDir = await mkdtemp(path.join(os.tmpdir(), "mt-ui-consumer-"));
   const appDir = path.join(workDir, "app");
-  await cp(fixtureDir, appDir, { recursive: true });
+  if (vite) {
+    await cp(path.join(root, "tests", "consumer", "vite"), appDir, { recursive: true });
+    for (const file of ["postcss.config.mjs", "src/app/page.tsx", "src/app/globals.css"]) {
+      await cp(path.join(fixtureDir, file), path.join(appDir, file));
+    }
+  } else {
+    await cp(fixtureDir, appDir, { recursive: true });
+  }
   log(`Consumidora temporal en ${appDir}`);
 
   const cssPath = path.join(appDir, "src", "app", "globals.css");
@@ -199,14 +216,19 @@ async function main() {
     run(process.execPath, [playwrightCli, "test", "-c", path.join(root, "tests", "consumer", "playwright.config.ts")], {
       env: {
         MT_UI_CONSUMER_URL: appUrl,
-        MT_UI_TEST_OUTPUT_DIR: evidenceDir,
+        MT_UI_TEST_OUTPUT_DIR: path.join(evidenceDir, phase),
+        MT_UI_FRAMEWORK: framework,
         MT_UI_PHASE: phase,
         MT_UI_CUSTOM_THEME: JSON.stringify(customTheme),
         MT_UI_REGISTRY_JSON: path.join(root, "registry.json"),
       },
     });
 
-  await runPnpm(["install", "--ignore-workspace", "--prefer-offline"], { cwd: appDir });
+  if (vite) {
+    await run("npm", ["install", "--no-audit", "--no-fund"], { cwd: appDir, shell: true });
+  } else {
+    await runPnpm(["install", "--ignore-workspace", "--prefer-offline"], { cwd: appDir });
+  }
   await run(process.execPath, [shadcnBin, "init", "-d", "-y", "--cwd", appDir]);
 
   let css = await readFile(cssPath, "utf8");

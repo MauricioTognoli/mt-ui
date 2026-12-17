@@ -1,0 +1,12 @@
+[
+  { "id": "forms", "title": "Forms", "description": "Inputs, buttons and controls for collecting and submitting data.", "order": 1 },
+  { "id": "navigation", "title": "Navigation", "description": "Menus, tabs, breadcrumbs and other ways to move through an interface.", "order": 2 },
+  { "id": "layout", "title": "Layout", "description": "Containers and structures that organize content on the page.", "order": 3 },
+  { "id": "overlays", "title": "Overlays", "description": "Dialogs, popovers and other surfaces that appear above the page.", "order": 4 },
+  { "id": "feedback", "title": "Feedback", "description": "Alerts, toasts and progress indicators that communicate state.", "order": 5 },
+  { "id": "data-display", "title": "Data Display", "description": "Tables, lists, charts and other ways to present data.", "order": 6 },
+  { "id": "animated", "title": "Animated", "description": "Components whose main value is motion and high-impact interaction.", "order": 7 },
+  { "id": "backgrounds", "title": "Backgrounds", "description": "Decorative and interactive backgrounds for sections and pages.", "order": 8 },
+  { "id": "text-effects", "title": "Text Effects", "description": "Typographic treatments and animated text.", "order": 9 },
+  { "id": "ai-components", "title": "AI Components", "description": "Interface pieces for chat, prompts, streaming output and assistants.", "order": 10 }
+]

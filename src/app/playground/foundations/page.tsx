@@ -1,3 +1,4 @@
+import { SiteSearch } from "@/components/catalog/site-search";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -39,6 +40,7 @@ export default function FoundationsPage() {
         <p className="max-w-prose text-sm text-muted-foreground">
           Herramienta interna para inspeccionar los tokens, la tipografía y los estados del sistema de diseño de MT UI.
         </p>
+        <SiteSearch />
         <ThemeSwitcher />
       </header>
 

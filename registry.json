@@ -7,7 +7,7 @@
       "name": "mt-button",
       "type": "registry:ui",
       "title": "MT Button",
-      "description": "Botón accesible con variantes default y outline, tamaños default y sm, y foco visible con teclado.",
+      "description": "Accessible button with default and outline variants, default and small sizes, and a visible keyboard focus indicator.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": ["utils"],
       "files": [
@@ -18,7 +18,7 @@
       "name": "mt-dialog",
       "type": "registry:ui",
       "title": "MT Dialog",
-      "description": "Diálogo modal accesible basado en Radix Dialog, con portal y overlay incluidos.",
+      "description": "Accessible modal dialog built on Radix Dialog, with portal and overlay included.",
       "dependencies": ["@radix-ui/react-dialog"],
       "registryDependencies": ["utils"],
       "cssVars": {
@@ -55,7 +55,7 @@
       "name": "mt-theme",
       "type": "registry:theme",
       "title": "MT Theme",
-      "description": "Tema opcional de MT UI: tokens semánticos OKLCH en claro y oscuro, escala de radios y tokens de estado con prefijo mt-. Sobrescribe los tokens estándar de shadcn que ya existan.",
+      "description": "Optional MT UI theme: semantic OKLCH tokens in light and dark, a radius scale and mt- prefixed status tokens. It overrides any standard shadcn tokens that already exist.",
       "cssVars": {
         "theme": {
           "color-background": "var(--background)",

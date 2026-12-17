@@ -12,7 +12,7 @@ export default defineConfig({
   reporter: "list",
   expect: { timeout: 10_000 },
   use: {
-    baseURL: process.env.MT_UI_SITE_URL,
+    baseURL: process.env.MT_UI_TEST_BASE_URL,
     channel: process.env.MT_UI_BROWSER_CHANNEL || undefined,
     screenshot: "only-on-failure",
     trace: "retain-on-failure",

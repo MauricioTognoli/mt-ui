@@ -1,0 +1,37 @@
+{
+  "status": "published",
+  "category": "forms",
+  "tags": [
+    "button",
+    "action",
+    "form",
+    "accessibility"
+  ],
+  "featured": false,
+  "defaultExample": "default",
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "description": "The default button with its default variant and size."
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "description": "The default and outline variants side by side."
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "description": "The default and small sizes."
+    },
+    {
+      "id": "form",
+      "title": "Form actions",
+      "description": "Enable submit for a valid name and clear the field without submitting. Changes stay in this preview."
+    }
+  ],
+  "related": [
+    "mt-dialog"
+  ]
+}

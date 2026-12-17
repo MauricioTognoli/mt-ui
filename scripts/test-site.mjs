@@ -30,7 +30,7 @@ async function main() {
   log(`Sitio de producción en ${url}`);
 
   await run(process.execPath, [playwrightCli, "test", "-c", path.join(root, "tests", "site", "playwright.config.ts"), ...playwrightArgs], {
-    env: { MT_UI_SITE_URL: url },
+    env: { MT_UI_TEST_BASE_URL: url },
   });
 }
 
