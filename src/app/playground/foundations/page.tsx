@@ -1,4 +1,3 @@
-import { SiteSearch } from "@/components/catalog/site-search";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -36,11 +35,29 @@ export default function FoundationsPage() {
         <Link href="/playground" className={`w-fit ${linkClass}`}>
           ← Playground
         </Link>
-        <h1 className="text-3xl font-semibold tracking-tight">Foundations</h1>
+        <h1 className="display" lang="en">Design <em>foundations.</em></h1>
         <p className="max-w-prose text-sm text-muted-foreground">
-          Herramienta interna para inspeccionar los tokens, la tipografía y los estados del sistema de diseño de MT UI.
+          La paleta, la tipografía y las escalas de MT UI.
         </p>
-        <SiteSearch />
+        <div lang="en" className="home grid gap-6 py-6">
+          <h2 className="text-2xl font-semibold">Color</h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+            {Object.entries({Midnight:"#07070B",Surface:"#101017",Violet:"#703BFF",Lavender:"#C5A6FF",Ivory:"#FAF8F5"}).map(([name,color])=>
+              <div className="grid gap-2" key={name}>
+                <div className="h-24 rounded-lg border" style={{backgroundColor:color}}/>
+                {name}<code>{color}</code>
+              </div>)}
+          </div>
+          <h2 className="border-t pt-6 text-2xl font-semibold">Typography</h2>
+          <div className="text-4xl font-bold tracking-tight md:text-6xl">Build interfaces <em>your way.</em></div>
+          <code>Geist Sans / Instrument Serif / Geist Mono</code>
+          <h2 className="border-t pt-6 text-2xl font-semibold">Spacing</h2>
+          <div className="flex items-end gap-2 text-xs sm:gap-5">
+            {[4,8,12,16,24,32,48,64].map(size=><div className="flex-1" key={size}>
+              <div className="mb-2 rounded-t bg-[var(--lilac)]" style={{height:size*2}}/>{size}px
+            </div>)}
+          </div>
+        </div>
         <ThemeSwitcher />
       </header>
 

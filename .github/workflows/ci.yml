@@ -51,6 +51,15 @@ jobs:
       - name: Vite React consumer integration test
         run: pnpm test:consumer:vite --no-registry-build
 
+      - name: Verify production URLs with a separate registry
+        env:
+          MT_UI_SITE_URL: https://ui.example.org
+          MT_UI_REGISTRY_URL: https://cdn.example.org/mt/r
+          VERCEL_ENV: production
+        run: |
+          pnpm build
+          pnpm test:site publication.spec.ts examples.spec.ts
+
       - name: Upload Playwright evidence
         if: failure()
         uses: actions/upload-artifact@v4

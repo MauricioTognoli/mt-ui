@@ -1,3 +1,4 @@
+import { getRegistryUrl } from "../../src/lib/site-url";
 import { expect, test } from "@playwright/test";
 
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
@@ -41,9 +42,10 @@ for (const slug of ["button", "dialog"]) {
   test(slug + " copies installable registry URLs", async ({ page, request, baseURL }) => {
     await page.goto("/components/" + slug);
     const ids = slug === "dialog" ? ["mt-dialog", "mt-button"] : ["mt-button"];
-    const urls = ids.map((id) => baseURL + "/r/" + id + ".json");
-    for (const [i, url] of urls.entries()) {
-      const response = await request.get(url);
+    const registry = getRegistryUrl() ?? baseURL + "/r";
+    const urls = ids.map((id) => registry + "/" + id + ".json");
+    for (const [i, id] of ids.entries()) {
+      const response = await request.get("/r/" + id + ".json");
       expect(response.ok()).toBe(true);
       expect((await response.json()).name).toBe(ids[i]);
     }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SearchEntry } from "@/catalog/lib/directory";
@@ -67,8 +68,8 @@ export function SearchDialog({ entries, english }: { entries: SearchEntry[]; eng
 
   return (
     <Dialog open={open} onOpenChange={toggle}>
-      <DialogTrigger aria-keyshortcuts="Control+k Meta+k" className="flex w-fit items-center gap-4 rounded-md border px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-        {label}<kbd aria-hidden="true" className="text-xs text-muted-foreground">Ctrl / ⌘ K</kbd>
+      <DialogTrigger aria-keyshortcuts="Control+k Meta+k" className="find">
+        <Search/><span>Search components and docs</span><kbd>Ctrl K</kbd>
       </DialogTrigger>
       <DialogContent lang={english ? "en" : "es"} className="max-h-[90dvh] overflow-y-auto"
         onOpenAutoFocus={(event) => { event.preventDefault(); input.current?.focus(); }}

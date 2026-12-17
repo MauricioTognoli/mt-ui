@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useRegistryBase } from "@/components/registry-command";
 import type { CatalogExample } from "@/catalog/types";
 import { configuredButton, configuredDialog, PlaygroundControls, usePlayground } from "./playground";
 import { copyText } from "@/lib/copy-text";
@@ -13,7 +14,7 @@ const runners = {
   bun: "bunx",
 };
 const control = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-md border px-3 py-2 text-sm aria-pressed:bg-primary aria-pressed:text-primary-foreground";
-const subscribe = () => () => {};
+
 
 export function Snippet({ text, label }: { text: string; label: string }) {
   const [message, setMessage] = useState("");
@@ -41,15 +42,16 @@ export function Snippet({ text, label }: { text: string; label: string }) {
   );
 }
 
-export function ExamplePanel({ examples, initial, draft }: {
+export function ExamplePanel({ examples, initial, draft, registryBase }: {
   examples: Example[];
   initial?: string;
   draft: boolean;
+  registryBase?: string;
 }) {
   const [selected, setSelected] = useState(initial);
   const [showCode, setShowCode] = useState(false);
   const [manager, setManager] = useState<keyof typeof runners>("pnpm");
-  const origin = useSyncExternalStore(subscribe, () => window.location.origin, () => "");
+  const registry = useRegistryBase(registryBase);
   const state = usePlayground();
   const [editing, setEditing] = useState(false);
   const example = examples.find((example) => example.id === selected) ?? examples[0];
@@ -63,7 +65,7 @@ export function ExamplePanel({ examples, initial, draft }: {
     manual: examples.find((entry) => entry.ids.join("/") === ids.join("/"))?.manual,
     ...(isDialog ? configuredDialog(state.dialog) : configuredButton(state.button)),
   } : example;
-  const urls = active.ids.map((id) => origin + "/r/" + id + ".json");
+  const urls = active.ids.map((id) => registry + "/" + id + ".json");
   const prefix = runners[manager] + " shadcn@latest add ";
   return (
     <>
@@ -111,8 +113,8 @@ export function ExamplePanel({ examples, initial, draft }: {
           </details>
           <p>Run the add command below while this site is reachable from your terminal. Then copy {editing ? "the generated JSX" : "the selected example from Code"} into a TSX file. Adjust imports if you use a custom alias.</p>
           {urls.length > 1 && <p>This example also uses {active.ids.slice(1).join(", ")}. Choose one command.</p>}
-          {origin && <Snippet key={prefix + active.id} text={prefix + urls.join(" ")} label="install command" />}
-          {origin && urls.length > 1 && (
+          {registry && <Snippet key={prefix + active.id} text={prefix + urls.join(" ")} label="install command" />}
+          {registry && urls.length > 1 && (
             <details>
               <summary>Install {active.ids[0]} only</summary>
               <Snippet key={prefix} text={prefix + urls[0]} label="component command" />

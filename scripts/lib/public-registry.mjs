@@ -3,26 +3,13 @@ import path from "node:path";
 
 import { classifyRegistryDependency, isPubliclyVisible } from "./catalog.mjs";
 
-function normalizedOrigin(name, value) {
-  let url;
-  try {
-    url = new URL(value);
-  } catch {
-    throw new Error(`${name} debe ser una URL absoluta: ${value}`);
-  }
-  if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error(`${name} debe usar http o https: ${value}`);
-  return url.href.replace(/\/+$/, "");
-}
+import { getSiteUrl, getRegistryUrl } from "../../src/lib/site-url.ts";
 
 export function publicHomepage(env = process.env) {
-  return env.MT_UI_SITE_URL ? normalizedOrigin("MT_UI_SITE_URL", env.MT_UI_SITE_URL) : "/";
+  return getSiteUrl(env) ?? "/";
 }
 
-export function publicRegistryUrl(env = process.env) {
-  if (env.MT_UI_REGISTRY_URL) return normalizedOrigin("MT_UI_REGISTRY_URL", env.MT_UI_REGISTRY_URL);
-  if (env.MT_UI_SITE_URL) return `${publicHomepage(env)}/r`;
-  return undefined;
-}
+export const publicRegistryUrl = getRegistryUrl;
 
 export function buildPublicRegistry(registry, sources, { homepage = "/", registryUrl } = {}) {
   const names = new Set(registry.items.map((item) => item.name));

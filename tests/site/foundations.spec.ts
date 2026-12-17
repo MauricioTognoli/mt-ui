@@ -26,7 +26,7 @@ test.describe("navegación", () => {
     const response = await page.goto("/playground/foundations");
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1, name: "Foundations" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Playground/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /← Playground/ })).toBeVisible();
   });
 
   test("cada enlace de la navegación lleva a una sección existente", async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe("navegación", () => {
 
   test("la página enlaza de vuelta al playground", async ({ page }) => {
     await visit(page, "/playground/foundations");
-    await page.getByRole("link", { name: /Playground/ }).click();
+    await page.getByRole("link", { name: /← Playground/ }).click();
     await expect(page).toHaveURL(/\/playground$/);
   });
 });

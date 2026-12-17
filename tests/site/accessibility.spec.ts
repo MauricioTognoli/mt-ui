@@ -151,7 +151,7 @@ test.describe("comprobaciones funcionales", () => {
   test("el orden de tabulación del playground parte por el selector de tema y llega al diálogo", async ({ page }) => {
     await visit(page, "/playground");
     await page.locator("body").press("Tab");
-    await expect(page.getByRole("radio", { name: "Sistema" })).toBeFocused();
+    await expect(page.locator(".mast .brand")).toBeFocused();
     await page.getByRole("button", { name: "Editar nombre" }).focus();
     await page.keyboard.press("Enter");
     const dialog = page.getByRole("dialog", { name: "Editar nombre" });

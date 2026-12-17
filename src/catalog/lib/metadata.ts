@@ -23,6 +23,7 @@ export function itemMetadata(item: CatalogItem, siteUrl: string | undefined): Me
     title,
     description,
     ...(url ? { alternates: { canonical: url } } : {}),
+    twitter: { card: "summary", title: `${title} | ${SITE_NAME}`, description },
     openGraph: openGraph(title, description, url),
   };
 }
@@ -35,6 +36,7 @@ export function listMetadata(kind: ContentKind, siteUrl: string | undefined): Me
     title: label,
     description,
     ...(url ? { alternates: { canonical: url } } : {}),
+    twitter: { card: "summary", title: `${label} | ${SITE_NAME}`, description },
     openGraph: openGraph(label, description, url),
   };
 }

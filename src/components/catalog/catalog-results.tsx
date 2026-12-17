@@ -1,3 +1,4 @@
+import { Sample } from '../studio';
 import Link from "next/link";
 
 import { badgeClass, tagClass } from "./classes";
@@ -11,7 +12,7 @@ export function CatalogResults({ items }: { items: CatalogSummary[] }) {
           key={item.id}
           className="relative flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground hover:bg-accent/40"
         >
-          <div className="flex flex-wrap items-center gap-2">
+          {["mt-button","mt-dialog"].includes(item.id) && <Sample dialog={item.id==="mt-dialog"}/>}<div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-semibold tracking-tight">
               <Link
                 href={item.href}

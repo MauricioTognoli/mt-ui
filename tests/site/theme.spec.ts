@@ -74,7 +74,7 @@ test.describe("preferencia manual", () => {
       await visit(page, "/playground");
       await choose(page, theme);
       await expectApplied(page, theme);
-      await page.getByRole("link", { name: /Foundations/ }).click();
+      await page.getByRole("link", { name: /Foundations →/ }).click();
       await expect(page).toHaveURL(/\/playground\/foundations$/);
       await ready(page);
       await expectApplied(page, theme);

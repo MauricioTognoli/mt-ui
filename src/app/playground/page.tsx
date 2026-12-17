@@ -1,4 +1,6 @@
-import { SiteSearch } from "@/components/catalog/site-search";
+import { RegistryCommand } from "@/components/registry-command";
+import { getRegistryUrl } from "@/lib/site-url";
+import { Studio } from "@/components/studio";
 import Link from "next/link";
 
 import { ThemeSwitcher } from "@/components/theme-switcher";
@@ -9,11 +11,11 @@ import { DialogDemo } from "./dialog-demo";
 
 export default function PlaygroundPage() {
   return (
-    <main className="mx-auto flex max-w-2xl flex-col gap-8 p-8">
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 p-8">
       <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-semibold tracking-tight">Playground</h1>
+        <h1 className="display" lang="en" aria-label="Playground">Design in <em>real time.</em></h1>
         <ThemeSwitcher />
-        <SiteSearch />
+
         <Link
           href="/playground/foundations"
           className="w-fit rounded-xs text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -21,6 +23,7 @@ export default function PlaygroundPage() {
           Foundations →
         </Link>
       </header>
+      <Studio base={getRegistryUrl()} />
 
       <section className="grid gap-2">
         <h2 className="font-medium">Configurador de componentes</h2>
@@ -34,7 +37,7 @@ export default function PlaygroundPage() {
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-medium text-muted-foreground">Instalación</h2>
         <pre className="overflow-x-auto rounded-md border bg-muted p-3">
-          <code className="font-mono text-sm">pnpm dlx shadcn@latest add http://localhost:3000/r/mt-button.json</code>
+          <RegistryCommand base={getRegistryUrl()} />
         </pre>
       </section>
 

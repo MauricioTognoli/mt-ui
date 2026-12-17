@@ -11,10 +11,10 @@ const field = "min-w-0 rounded border bg-background px-2 py-1.5 " + focus;
 type Settings = { label: string; disabled: boolean } & {
   [K in "type" | "size" | "variant"]: NonNullable<ButtonProps[K]>;
 };
-const buttonDefaults: Settings = {
+export const buttonDefaults: Settings = {
   label: "Continue", variant: "default", size: "default", type: "button", disabled: false,
 };
-const dialogDefaults = {
+export const dialogDefaults = {
   trigger: "Open dialog", title: "Project details", description: "Review the details before continuing.",
   close: "Close", controlled: false, withButton: true,
 };

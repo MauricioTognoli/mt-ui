@@ -362,10 +362,10 @@ test.describe("enlaces internos", () => {
 
   test("la página principal enlaza a Components y Blocks y conserva el playground", async ({ page }) => {
     await visit(page, "/");
-    const nav = page.getByRole("navigation", { name: "Catálogo" });
+    const nav = page.getByRole("navigation", { name: "Primary" });
     await expect(nav.getByRole("link", { name: "Components" })).toHaveAttribute("href", "/components");
-    await expect(nav.getByRole("link", { name: "Blocks" })).toHaveAttribute("href", "/blocks");
-    await expect(page.getByRole("link", { name: "Ir al playground" })).toHaveAttribute("href", "/playground");
+    await expect(page.locator("main").getByRole("link", { name: "Blocks" })).toHaveAttribute("href", "/blocks");
+    await expect(nav.getByRole("link", { name: "Playground" })).toHaveAttribute("href", "/playground");
     await nav.getByRole("link", { name: "Components" }).click();
     await expect(page).toHaveURL(/\/components$/);
     await page.getByRole("navigation", { name: "Catalog" }).getByRole("link", { name: "Blocks" }).click();

@@ -131,7 +131,7 @@ pnpm dlx shadcn@latest init
 pnpm dlx shadcn@latest add http://localhost:3000/r/mt-button.json
 ```
 
-Para que la URL responda, MT UI tiene que estar corriendo (`pnpm dev`, o `pnpm build && pnpm start`). El consumidor previsto es la CLI de shadcn; no se configura CORS para lectura desde navegadores. La CLI crea `components/ui/mt-button.tsx`, instala `class-variance-authority` y reutiliza `lib/utils.ts` (`cn`) del consumidor.
+Para que la URL responda, MT UI tiene que estar corriendo (`pnpm dev`, o `pnpm build && pnpm start`). La CLI de shadcn instala el código. Los JSON públicos admiten también lectura CORS sin credenciales. La CLI crea `components/ui/mt-button.tsx`, instala `class-variance-authority` y reutiliza `lib/utils.ts` (`cn`) del consumidor.
 
 ```tsx
 import { Button } from "@/components/ui/mt-button";
@@ -219,7 +219,7 @@ El índice lateral aparece como **Browse library** en pantallas chicas. Cada fic
 
 En `/components/button` y `/components/dialog`, elegí un ejemplo y alterná entre **Preview** y **Code**. La vista previa usa el módulo TSX del ejemplo. El código copiable adapta sus imports a `@/components/ui`. Si cambiaste el alias en tu proyecto, ajustá los imports.
 
-En **Installation**, elegí pnpm, npm, Yarn moderno o Bun. Ejecutá el comando desde una app con Tailwind CSS v4 y shadcn inicializado. Las URLs usan el origen abierto en el navegador, así que el servidor debe estar accesible desde la máquina que ejecuta la CLI. Dialog ofrece el ejemplo completo con Button y una opción para instalar solo Dialog.
+En **Installation**, elegí pnpm, npm, Yarn moderno o Bun. Ejecutá el comando desde una app con Tailwind CSS v4 y shadcn inicializado. Las URLs usan la base pública del registry o el origen abierto si no hay dominio configurado. La máquina que ejecuta la CLI debe poder acceder a ese servidor. Dialog ofrece el ejemplo completo con Button y una opción para instalar solo Dialog.
 
 Para instalar a mano, abrí **Manual installation for this example**. Copiá las dependencias y los archivos indicados y agregá el CSS de animaciones cuando aparezca. Se reutiliza el helper `cn` de shadcn. El tema es opcional.
 
@@ -372,6 +372,30 @@ En ambas fases también corre `motion.spec.ts`, que fija las animaciones del di�
 
 La instalación requiere red para descargar paquetes con pnpm o npm y consultar los registries de shadcn. El tiempo depende de la red y la caché local.
 
+## Publicación en Vercel
+
+`vercel.json` prepara Next.js con `pnpm install --frozen-lockfile` y `pnpm build`. Usá como raíz el repositorio y una versión compatible con Node 22.18 o superior. El build genera los JSON y la documentación antes de compilar. No hace falta versionar los archivos generados.
+
+### Configuración por entorno
+
+- **Producción.** Definí `MT_UI_SITE_URL` en las variables de Production del proyecto con el origen HTTPS definitivo, sin subruta, credenciales, parámetros ni fragmentos. El registry se sirve en `/r` del mismo dominio. No hay un dominio predeterminado.
+- **Registry separado.** Solo si existe un alojamiento independiente, definí `MT_UI_REGISTRY_URL` con la base HTTPS completa. Publicá allí el contenido de `public/r/`, incluidas las dependencias y `registry.json`, con las mismas cabeceras de lectura. Cambiar la variable solo modifica los enlaces. No copia archivos al CDN.
+- **Preview.** Dejá ambas variables sin definir para probar los comandos contra el propio despliegue. Con `VERCEL_ENV=preview` el sitio indica `noindex` y no anuncia URLs en el sitemap, incluso si se configuró el dominio. Estas directivas no restringen el acceso a los archivos.
+- **Local y CI.** Exportá las variables en el entorno del proceso antes de ejecutar pnpm. Los scripts que generan el registry y los textos se ejecutan antes de Next y no cargan automáticamente sus archivos `.env`. Conservá las mismas variables al ejecutar las pruebas del build. Reconstruí al cambiarlas.
+
+### SEO y distribución
+
+La portada contiene datos estructurados WebSite. La portada y el catálogo usan URL canónica, Open Graph y tarjeta de resumen de Twitter. Los filtros apuntan al listado sin parámetros. El sitemap incluye la portada, las secciones con contenido y las fichas públicas. El playground y las listas vacías quedan fuera. Sin origen HTTPS público, el sitio indica `noindex`.
+
+El índice del registry está en `/r/registry.json`. Cada item se instala desde `/r/<id>.json`. Los JSON, `/llms.txt`, `/llms-full.txt` y las guías `/llms/*.md` permiten lectura CORS desde cualquier origen, solicitan revalidación de caché y llevan `X-Robots-Tag: noindex`. Sus rutas estables sirven la última publicación y no fijan una versión histórica.
+
+### Verificación de una publicación
+
+1. Revisá `CHANGELOG.md`, la rama y el commit. Al lanzar una versión registrá la fecha y los cambios. Usá `publishedAt` solo cuando un componente tenga una fecha de lanzamiento real.
+2. Ejecutá la CI. Las pruebas de publicación usan dominios de ejemplo y un servidor local. Este workflow no publica en Vercel.
+3. En el despliegue de producción confirmá que el dominio elegido sirve el sitio sin autenticación. Desde el mismo commit, con las variables de producción exportadas y Chromium instalado, ejecutá `pnpm check:published`. Consulta las rutas públicas, las canónicas, el sitemap, los comandos, las guías y los JSON sin escribir en el sitio.
+4. Probá el comando de instalación de una ficha en una aplicación de prueba. Para volver atrás, restaurá el despliegue anterior y, si corresponde, la copia del registry externo del mismo commit. Verificá de nuevo las URLs.
+
 ## CI
 
 `.github/workflows/ci.yml` corre un único job en `ubuntu-latest` (timeout de 20 minutos) con Node 22 y la versión de pnpm de `packageManager`. Se dispara en:
@@ -385,12 +409,13 @@ Pasos, en orden:
 1. `pnpm install --frozen-lockfile`
 2. `pnpm lint`
 3. `pnpm typecheck`
-4. `pnpm build`: genera el catálogo, el tema y el registry público, corre `test:theme`, `test:catalog --no-drafts` y `test:llms` y compila el sitio. Es la única vez que se hace.
+4. `pnpm build`: genera el catálogo, el tema y el registry público, corre `test:theme`, `test:catalog --no-drafts` y `test:llms` y compila el sitio. Usa la configuración local sin dominio.
 5. `pnpm exec playwright install --with-deps chromium`
 6. `pnpm test:site`
 7. `pnpm test:consumer --no-registry-build`: reutiliza el registry ya generado.
 8. `pnpm test:consumer:vite --no-registry-build` prueba la aplicación React sin Next.js.
-9. Si algún paso falla, sube como artefacto `playwright-evidence` (7 días) las capturas, los traces y los `error-context.md` de `test-results/site/` y `test-results/consumer/`. No incluye directorios temporales ni el resto del repositorio.
+9. Repite el build con dominios simulados para el sitio y el registry y valida los metadatos, las cabeceras y los comandos.
+10. Si algún paso falla, sube como artefacto `playwright-evidence` (7 días) las capturas, los traces y los `error-context.md` de `test-results/site/` y `test-results/consumer/`. No incluye directorios temporales ni el resto del repositorio.
 
 Es el mismo flujo que se usa en desarrollo, así que CI instala `mt-button` y `mt-dialog` con la CLI en la consumidora temporal.
 

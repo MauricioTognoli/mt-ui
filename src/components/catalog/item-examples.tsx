@@ -1,3 +1,4 @@
+import { getRegistryUrl } from "@/lib/site-url";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { consumerExample } from "@/catalog/lib/consumer-example";
@@ -19,5 +20,5 @@ export async function ItemExamples({ item }: { item: CatalogItem }) {
   }));
 
   if (!examples.length) return null;
-  return <ExamplePanel examples={examples} initial={item.defaultExample} draft={item.status === "draft"} />;
+  return <ExamplePanel registryBase={getRegistryUrl()} examples={examples} initial={item.defaultExample} draft={item.status === "draft"} />;
 }

@@ -4,7 +4,7 @@ import { visit } from "./support";
 for (const route of ["/", "/playground", "/playground/foundations", "/components", "/blocks", "/components/button"]) {
   test("keyboard search and focus on " + route, async ({ page }) => {
     await visit(page, route);
-    const trigger = page.getByRole("button", { name: /^(Buscar|Search)$/ });
+    const trigger = page.getByRole("button", { name: /^Search components and docs/ });
     await trigger.focus();
     await page.keyboard.press("Control+k");
     const input = page.getByRole("combobox", { name: /Buscar|Search/ });
