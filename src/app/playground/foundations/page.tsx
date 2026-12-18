@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -15,14 +16,14 @@ import { TypographySection } from "./typography-section";
 export const metadata: Metadata = { title: "Foundations · MT UI" };
 
 const sections = [
-  { id: "colores", label: "Colores" },
-  { id: "contraste", label: "Contraste" },
-  { id: "tipografia", label: "Tipografía" },
-  { id: "espaciado", label: "Espaciado y tamaños" },
-  { id: "radios", label: "Radios" },
-  { id: "elevacion", label: "Elevación" },
-  { id: "movimiento", label: "Movimiento" },
-  { id: "estados", label: "Foco y estados" },
+  { id: "colores", label: "Colors" },
+  { id: "contraste", label: "Contrast" },
+  { id: "tipografia", label: "Typography" },
+  { id: "espaciado", label: "Spacing and sizes" },
+  { id: "radios", label: "Radii" },
+  { id: "elevacion", label: "Elevation" },
+  { id: "movimiento", label: "Motion" },
+  { id: "estados", label: "Focus and states" },
 ];
 
 const linkClass =
@@ -35,11 +36,11 @@ export default function FoundationsPage() {
         <Link href="/playground" className={`w-fit ${linkClass}`}>
           ← Playground
         </Link>
-        <h1 className="display" lang="en">Design <em>foundations.</em></h1>
+        <h1 className="display"><T>Design</T> <em><T>foundations.</T></em></h1>
         <p className="max-w-prose text-sm text-muted-foreground">
-          La paleta, la tipografía y las escalas de MT UI.
+          <T>The palette, typography and scales of MT UI.</T>
         </p>
-        <div lang="en" className="home grid gap-6 py-6">
+        <div className="home grid gap-6 py-6">
           <h2 className="text-2xl font-semibold">Color</h2>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
             {Object.entries({Midnight:"#07070B",Surface:"#101017",Violet:"#703BFF",Lavender:"#C5A6FF",Ivory:"#FAF8F5"}).map(([name,color])=>
@@ -48,10 +49,10 @@ export default function FoundationsPage() {
                 {name}<code>{color}</code>
               </div>)}
           </div>
-          <h2 className="border-t pt-6 text-2xl font-semibold">Typography</h2>
-          <div className="text-4xl font-bold tracking-tight md:text-6xl">Build interfaces <em>your way.</em></div>
+          <h2 className="border-t pt-6 text-2xl font-semibold"><T>Brand typography</T></h2>
+          <div className="text-4xl font-bold tracking-tight md:text-6xl"><T>Build interfaces</T> <em><T>your way</T>.</em></div>
           <code>Geist Sans / Instrument Serif / Geist Mono</code>
-          <h2 className="border-t pt-6 text-2xl font-semibold">Spacing</h2>
+          <h2 className="border-t pt-6 text-2xl font-semibold"><T>Spacing</T></h2>
           <div className="flex items-end gap-2 text-xs sm:gap-5">
             {[4,8,12,16,24,32,48,64].map(size=><div className="flex-1" key={size}>
               <div className="mb-2 rounded-t bg-[var(--lilac)]" style={{height:size*2}}/>{size}px
@@ -66,7 +67,7 @@ export default function FoundationsPage() {
           {sections.map((section) => (
             <li key={section.id}>
               <a href={`#${section.id}`} className={linkClass}>
-                {section.label}
+                <T>{section.label}</T>
               </a>
             </li>
           ))}
@@ -82,8 +83,8 @@ export default function FoundationsPage() {
         <ElevationSection />
         <Section
           id="movimiento"
-          title="Movimiento"
-          description="Transiciones de transform con utilidades nativas de Tailwind. Con prefers-reduced-motion activo, las demostraciones cambian de posición sin animar."
+          title="Motion"
+          description="Tailwind transform transitions. When reduced motion is enabled, examples change position without animation."
         >
           <MotionDemos />
         </Section>

@@ -45,8 +45,8 @@ for (const theme of themes) {
     test("el diálogo abierto no tiene violaciones WCAG 2.2 AA", async ({ page }) => {
       await presetTheme(page, theme);
       await visit(page, "/playground");
-      await page.getByRole("button", { name: "Editar nombre" }).click();
-      const dialog = page.getByRole("dialog", { name: "Editar nombre" });
+      await page.getByRole("button", { name: "Edit name" }).click();
+      const dialog = page.getByRole("dialog", { name: "Edit name" });
       await expect(dialog).toBeVisible();
       await expect(dialog).toHaveCSS("opacity", "1");
       const result = await audit(page);
@@ -87,7 +87,7 @@ test.describe("comprobaciones funcionales", () => {
   for (const route of routes) {
     test(`${route}: idioma, título, un h1, jerarquía sin saltos y un main`, async ({ page }) => {
       await visit(page, route);
-      expect(await page.locator("html").getAttribute("lang")).toBe("es");
+      expect(await page.locator("html").getAttribute("lang")).toBe("en");
       expect((await page.title()).length).toBeGreaterThan(0);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       await expect(page.getByRole("main")).toHaveCount(1);
@@ -152,13 +152,13 @@ test.describe("comprobaciones funcionales", () => {
     await visit(page, "/playground");
     await page.locator("body").press("Tab");
     await expect(page.locator(".mast .brand")).toBeFocused();
-    await page.getByRole("button", { name: "Editar nombre" }).focus();
+    await page.getByRole("button", { name: "Edit name" }).focus();
     await page.keyboard.press("Enter");
-    const dialog = page.getByRole("dialog", { name: "Editar nombre" });
+    const dialog = page.getByRole("dialog", { name: "Edit name" });
     await expect(dialog).toBeVisible();
-    await expect(page.getByRole("textbox", { name: "Nombre" })).toBeFocused();
+    await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-    await expect(page.getByRole("button", { name: "Editar nombre" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Edit name" })).toBeFocused();
   });
 });

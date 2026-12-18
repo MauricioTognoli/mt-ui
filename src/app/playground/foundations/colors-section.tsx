@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { CopyButton } from "./copy-button";
 import { Section, SubHeading } from "./section";
 import { tokenGroups, type TokenInfo } from "./tokens";
@@ -35,7 +36,7 @@ function TokenCard({ token }: { token: TokenInfo }) {
       <p className="font-medium">{token.name}</p>
       <dl className="grid gap-2">
         <div className="grid gap-0.5">
-          <dt className="text-xs text-muted-foreground">Variable CSS</dt>
+          <dt className="text-xs text-muted-foreground"><T>CSS variable</T></dt>
           <dd>
             <CopyButton label={`variable CSS de ${token.name}`} light={token.cssVar}>
               {token.cssVar}
@@ -52,7 +53,7 @@ function TokenCard({ token }: { token: TokenInfo }) {
           </dd>
         </div>
         <div className="grid gap-0.5">
-          <dt className="text-xs text-muted-foreground">Clase de Tailwind</dt>
+          <dt className="text-xs text-muted-foreground"><T>Tailwind class</T></dt>
           <dd>
             <CopyButton label={`clase de Tailwind ${token.tailwindClass}`} light={token.tailwindClass}>
               {token.tailwindClass}
@@ -68,8 +69,8 @@ export function ColorsSection() {
   return (
     <Section
       id="colores"
-      title="Colores"
-      description="Los valores salen de registry.json (item mt-theme) y se muestran los del tema efectivo. Hacé clic en una variable, un valor o una clase para copiarlo."
+      title="Colors"
+      description="Values come from mt-theme in registry.json for the active theme. Select a variable, value or class to copy it."
     >
       {tokenGroups.map((group) => (
         <div key={group.id} className="grid gap-3">

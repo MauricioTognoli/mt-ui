@@ -205,3 +205,5 @@ test.describe("navegación en móvil", () => {
     await expect(group.getByRole("radio")).toHaveCount(3);
   });
 });
+
+test.use({ locale: "es-AR" });

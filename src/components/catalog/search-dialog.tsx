@@ -1,4 +1,5 @@
 "use client";
+import { useLanguage, T } from "@/components/language";
 
 import { Search } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
@@ -25,7 +26,9 @@ function matches(entries: SearchEntry[], query: string) {
   }).sort((a, b) => a.rank - b.rank).map(({ entry }) => entry);
 }
 
-export function SearchDialog({ entries, english }: { entries: SearchEntry[]; english: boolean }) {
+export function SearchDialog({ entries }: { entries: SearchEntry[] }) {
+  const { language, t } = useLanguage();
+  const english = language === "en";
   const router = useRouter();
   const list = useId();
   const previous = useRef<HTMLElement | null>(null);
@@ -33,7 +36,7 @@ export function SearchDialog({ entries, english }: { entries: SearchEntry[]; eng
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
-  const results = matches(entries, query);
+  const results = matches(entries.map(entry => ({ ...entry, title: t(entry.title), section: t(entry.section), keywords: [entry.keywords, entry.title, entry.section].join(" ") })), query);
   const label = english ? "Search" : "Buscar";
 
   function toggle(next: boolean) {
@@ -69,7 +72,7 @@ export function SearchDialog({ entries, english }: { entries: SearchEntry[]; eng
   return (
     <Dialog open={open} onOpenChange={toggle}>
       <DialogTrigger aria-keyshortcuts="Control+k Meta+k" className="find">
-        <Search/><span>Search components and docs</span><kbd>Ctrl K</kbd>
+        <Search/><span><T>Search components and docs</T></span><kbd>Ctrl K</kbd>
       </DialogTrigger>
       <DialogContent lang={english ? "en" : "es"} className="max-h-[90dvh] overflow-y-auto"
         onOpenAutoFocus={(event) => { event.preventDefault(); input.current?.focus(); }}

@@ -54,7 +54,7 @@ test.describe("rutas del catálogo", () => {
       await ready(page);
       await expect(page).toHaveTitle(`${label} | MT UI`);
       await expect(page.getByRole("heading", { level: 1, name: label })).toBeVisible();
-      await expect(page.locator("html")).toHaveAttribute("lang", "es");
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await expect(page.locator("[lang=en]").first()).toBeVisible();
       await expect(page.getByRole("group", { name: "Theme" }).getByRole("radio")).toHaveCount(3);
     }

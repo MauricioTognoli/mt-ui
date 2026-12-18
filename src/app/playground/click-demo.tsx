@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import { useState } from "react";
 
@@ -9,9 +10,9 @@ export function ClickDemo() {
 
   return (
     <div className="flex items-center gap-4">
-      <Button onClick={() => setCount((value) => value + 1)}>Contar clics</Button>
+      <Button onClick={() => setCount((value) => value + 1)}><T>Count clicks</T></Button>
       <output data-testid="click-count" className="text-sm">
-        Clics: {count}
+        <T>Clicks:</T> {count}
       </output>
     </div>
   );

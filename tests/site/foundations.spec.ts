@@ -25,7 +25,7 @@ test.describe("navegación", () => {
   test("la ruta responde y presenta su estructura", async ({ page }) => {
     const response = await page.goto("/playground/foundations");
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1, name: "Foundations" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Bases del diseño." })).toBeVisible();
     await expect(page.getByRole("link", { name: /← Playground/ })).toBeVisible();
   });
 
@@ -284,3 +284,5 @@ test.describe("movimiento", () => {
     await expect(page.getByTestId("reduced-motion")).toContainText("reduce (activo");
   });
 });
+
+test.use({ locale: "es-AR" });

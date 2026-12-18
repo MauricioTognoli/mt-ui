@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import * as React from "react";
 
 export function Section({
@@ -15,9 +16,9 @@ export function Section({
     <section id={id} aria-labelledby={`${id}-title`} className="grid scroll-mt-8 grid-cols-[minmax(0,1fr)] gap-6 border-t pt-8">
       <header className="grid gap-2">
         <h2 id={`${id}-title`} className="text-2xl font-semibold tracking-tight">
-          {title}
+          <T>{title}</T>
         </h2>
-        {description ? <p className="max-w-prose text-sm text-muted-foreground">{description}</p> : null}
+        {description ? <p className="max-w-prose text-sm text-muted-foreground">{typeof description === "string" ? <T>{description}</T> : description}</p> : null}
       </header>
       {children}
     </section>

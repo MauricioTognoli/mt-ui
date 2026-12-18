@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { ComponentGuide, GuideLinks } from "./component-guide";
 import { ItemExamples } from "./item-examples";
 import Link from "next/link";
@@ -28,7 +29,7 @@ function Pager({ item }: { item: CatalogItem }) {
     <nav aria-label="Previous and next" className="grid gap-4 sm:grid-cols-2">
       {previous ? (
         <Link href={itemHref(previous)} rel="prev" className={cardClass}>
-          <span className="text-xs text-muted-foreground">Previous</span>
+          <span className="text-xs text-muted-foreground"><T>Previous</T></span>
           <span className="font-medium">{displayTitle(previous)}</span>
         </Link>
       ) : (
@@ -36,7 +37,7 @@ function Pager({ item }: { item: CatalogItem }) {
       )}
       {next ? (
         <Link href={itemHref(next)} rel="next" className={`${cardClass} sm:items-end sm:text-right`}>
-          <span className="text-xs text-muted-foreground">Next</span>
+          <span className="text-xs text-muted-foreground"><T>Next</T></span>
           <span className="font-medium">{displayTitle(next)}</span>
         </Link>
       ) : null}
@@ -66,9 +67,9 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
           {item.status === "experimental" ? <span className={badgeClass}>Experimental</span> : null}
-          {isNew ? <span className={badgeClass}>New</span> : null}
+          {isNew ? <span className={badgeClass}><T>New</T></span> : null}
         </div>
-        <p className="max-w-prose text-muted-foreground">{item.description}</p>
+        <p className="max-w-prose text-muted-foreground"><T>{item.description}</T></p>
       </header>
 
       {item.status !== "draft" && <GuideLinks id={item.id} />}
@@ -77,20 +78,20 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
 
       <section aria-labelledby="details" className="flex flex-col gap-3">
         <h2 id="details" className="text-lg font-semibold tracking-tight">
-          Details
+          <T>Details</T>
         </h2>
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-          <dt className={termClass}>Category</dt>
+          <dt className={termClass}><T>Category</T></dt>
           <dd>
             <Link href={listHref(item.kind, item.category)} className={`text-sm ${linkClass}`}>
-              {category?.title ?? item.category}
+              <T>{category?.title ?? item.category}</T>
             </Link>
           </dd>
-          <dt className={termClass}>Registry ID</dt>
+          <dt className={termClass}><T>Registry ID</T></dt>
           <dd className={`${mono} break-all`}>{item.id}</dd>
           {item.tags.length > 0 ? (
             <>
-              <dt className={termClass}>Tags</dt>
+              <dt className={termClass}><T>Tags</T></dt>
               <dd>
                 <ul className="flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
@@ -104,7 +105,7 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
           ) : null}
           {item.publishedAt ? (
             <>
-              <dt className={termClass}>Published</dt>
+              <dt className={termClass}><T>Published</T></dt>
               <dd className="text-sm">
                 <time dateTime={item.publishedAt}>{item.publishedAt}</time>
               </dd>
@@ -115,10 +116,10 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
 
       <section aria-labelledby="dependencies" className="flex flex-col gap-3">
         <h2 id="dependencies" className="text-lg font-semibold tracking-tight">
-          Dependencies
+          <T>Dependencies</T>
         </h2>
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[10rem_minmax(0,1fr)]">
-          <dt className={termClass}>npm packages</dt>
+          <dt className={termClass}><T>npm packages</T></dt>
           <dd>
             {external.length > 0 ? (
               <ul className="flex flex-col gap-1">
@@ -129,10 +130,10 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
                 ))}
               </ul>
             ) : (
-              <span className="text-sm text-muted-foreground">None</span>
+              <span className="text-sm text-muted-foreground"><T>None</T></span>
             )}
           </dd>
-          <dt className={termClass}>Registry items</dt>
+          <dt className={termClass}><T>Registry items</T></dt>
           <dd>
             {registryDependencies.length > 0 ? (
               <ul className="flex flex-col gap-1">
@@ -149,7 +150,7 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
                 ))}
               </ul>
             ) : (
-              <span className="text-sm text-muted-foreground">None</span>
+              <span className="text-sm text-muted-foreground"><T>None</T></span>
             )}
           </dd>
         </dl>
@@ -158,7 +159,7 @@ export function CatalogItemPage({ item }: { item: CatalogItem }) {
       {related.length > 0 ? (
         <section aria-labelledby="related" className="flex flex-col gap-3">
           <h2 id="related" className="text-lg font-semibold tracking-tight">
-            Related
+            <T>Related</T>
           </h2>
           <ul className="flex flex-wrap gap-x-4 gap-y-2">
             {related.map((target) => (

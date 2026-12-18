@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,7 +25,7 @@ export function CatalogNavigation() {
                 aria-current={exact ? "page" : inSection ? "true" : undefined}
                 className={`inline-block py-1 text-sm aria-[current]:underline ${linkClass}`}
               >
-                {label}
+                <T>{label}</T>
               </Link>
             </li>
           );

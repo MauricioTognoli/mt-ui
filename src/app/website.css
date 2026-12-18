@@ -9,7 +9,7 @@ button:not(:disabled),summary{cursor:pointer}
 .mast .frame,.mast nav,.mast nav a,.find,.brand,.square,.legal,.legal a,.foot a,.command,.actions,.actions>*,.row,.bar,.copy-action{display:flex;align-items:center;gap:12px}
 .mast .frame{min-height:clamp(84px,7.6vw,110px);justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
 .brand,.foot .brand{font-weight:700;font-size:28px;gap:0;width:fit-content;color:var(--ink)}
-.brand svg{width:2em;color:var(--lilac)}
+
 .mast nav{gap:3.5vw;font-size:clamp(15px,1.3vw,19px)}
 .mast nav a:last-child{font-weight:600;margin-left:2vw;gap:6px}
 .mast a:hover,.foot a:hover,.home a:hover{color:var(--lilac)}
@@ -127,3 +127,34 @@ html:not(.dark) :is(.hero,.agents):before{filter:invert(1) hue-rotate(180deg);op
 .row h2{margin-right:auto}
 .hero em{margin-top:-.15em}
 .library [aria-label="Live preview"]{--primary:var(--lilac);--primary-foreground:var(--sheet)}
+
+.brand-mark {
+  display:block;
+  width:3.12em;
+  aspect-ratio:1580/820;
+  background:url("/mt-ui.svg") center/contain no-repeat;
+}
+html:not(.dark) .brand-mark {filter:brightness(.5) saturate(2)}
+.language {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:10px 4px;
+  font-size:14px;
+  font-weight:600;
+}
+.language select {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.language:focus-within {outline:2px solid var(--lilac);outline-offset:2px;border-radius:6px}
+.mast .frame {gap:clamp(9px,1.4vw,22px)}
+.mast nav {gap:clamp(16px,2.35vw,38px)}
+.mast nav a:last-child {margin-left:0}
+.find {min-width:0}
+.find span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.find kbd {flex-shrink:0}
+html:lang(es) .hero em {font-size:1.46em}
+@media(max-width:1050px) and (min-width:941px) {.find span{position:absolute;clip-path:inset(50%)}.find{width:48px}}
+@media(max-width:420px) {.language svg{display:none}.mast .frame{gap:7px}.mast .brand{font-size:21px}}
+
+html:lang(es) .hero em {margin-top:-.08em}
+@media(min-width:1151px){html:lang(es) .find {width:34%}}

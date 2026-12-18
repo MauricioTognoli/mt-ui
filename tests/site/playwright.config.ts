@@ -16,7 +16,7 @@ export default defineConfig({
     channel: process.env.MT_UI_BROWSER_CHANNEL || undefined,
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
-    locale: "es-AR",
+    locale: "en-US",
     serviceWorkers: "block",
   },
 });

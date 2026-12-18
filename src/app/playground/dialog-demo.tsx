@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Button } from "@/registry/mt-ui/mt-button";
 import {
   Dialog,
@@ -12,16 +13,16 @@ export function DialogDemo() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Editar nombre</Button>
+        <Button variant="outline"><T>Edit name</T></Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle>Editar nombre</DialogTitle>
+        <DialogTitle><T>Edit name</T></DialogTitle>
         <DialogDescription>
-          Cambiá el nombre que se muestra en tu perfil.
+          <T>Change the name shown on your profile.</T>
         </DialogDescription>
         <div className="grid gap-2">
           <label htmlFor="dialog-demo-name" className="text-sm font-medium">
-            Nombre
+            <T>Name</T>
           </label>
           <input
             id="dialog-demo-name"
@@ -30,7 +31,7 @@ export function DialogDemo() {
           />
         </div>
         <DialogClose asChild>
-          <Button>Cerrar</Button>
+          <Button><T>Close</T></Button>
         </DialogClose>
       </DialogContent>
     </Dialog>

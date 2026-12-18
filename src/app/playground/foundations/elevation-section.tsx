@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Measured } from "./measured";
 import { Section, SubHeading } from "./section";
 
@@ -18,21 +19,21 @@ function DialogMock({ surfaceClassName, title }: { surfaceClassName: string; tit
   return (
     <div className="relative grid min-h-72 place-items-center overflow-hidden rounded-lg border bg-background p-4">
       <div aria-hidden="true" className="absolute inset-0 grid content-start gap-2 p-4 text-sm">
-        <p className="font-medium">Contenido de la página</p>
-        <p className="text-muted-foreground">Texto de fondo para evaluar el overlay y la separación.</p>
+        <p className="font-medium"><T>Page content</T></p>
+        <p className="text-muted-foreground"><T>Background text to evaluate the overlay and separation.</T></p>
         <div className="h-8 w-40 rounded-md bg-primary" />
         <div className="h-8 w-28 rounded-md border border-input" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-black/50" />
       <div role="group" aria-label={title} inert className={`relative ${dialogShell} ${surfaceClassName}`}>
-        <p className="text-lg leading-none font-semibold">Editar nombre</p>
-        <p className="text-sm text-muted-foreground">Cambiá el nombre que se muestra en tu perfil.</p>
+        <p className="text-lg leading-none font-semibold"><T>Edit name</T></p>
+        <p className="text-sm text-muted-foreground"><T>Change the name shown on your profile.</T></p>
         <div className="grid gap-2">
-          <span className="text-sm font-medium">Nombre</span>
+          <span className="text-sm font-medium"><T>Name</T></span>
           <span className="flex h-9 items-center rounded-md border border-input bg-background px-3 text-sm">Mauricio</span>
         </div>
         <span className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">
-          Cerrar
+          <T>Close</T>
         </span>
       </div>
     </div>
@@ -43,11 +44,11 @@ export function ElevationSection() {
   return (
     <Section
       id="elevacion"
-      title="Elevación"
-      description="Sombras de Tailwind y comparación de superficies. En oscuro la sombra casi no se percibe, así que la separación depende de la luminosidad de la superficie."
+      title="Elevation"
+      description="Tailwind shadows and surfaces. In dark mode, differences in luminance separate surfaces more clearly than shadows."
     >
       <div className="grid gap-3">
-        <SubHeading>Sombras</SubHeading>
+        <SubHeading><T>Shadows</T></SubHeading>
         <ul className="grid grid-cols-2 gap-6 rounded-lg bg-background p-4 sm:grid-cols-4">
           {shadows.map((item) => (
             <li key={item.name} className="grid min-w-0 content-start gap-2">
@@ -59,19 +60,19 @@ export function ElevationSection() {
       </div>
 
       <div className="grid gap-3">
-        <SubHeading>Superficies</SubHeading>
+        <SubHeading><T>Surfaces</T></SubHeading>
         <div className="grid gap-4 rounded-lg border bg-background p-4 text-foreground md:grid-cols-3">
           <div className="grid gap-1 rounded-md border bg-background p-4 text-foreground">
             <code className="font-mono text-xs">bg-background</code>
-            <p className="text-sm text-muted-foreground">Fondo de la página</p>
+            <p className="text-sm text-muted-foreground"><T>Page background</T></p>
           </div>
           <div className="grid gap-1 rounded-md border bg-card p-4 text-card-foreground">
             <code className="font-mono text-xs">bg-card</code>
-            <p className="text-sm text-muted-foreground">Tarjetas y paneles</p>
+            <p className="text-sm text-muted-foreground"><T>Cards and panels</T></p>
           </div>
           <div className="grid gap-1 rounded-md border bg-popover p-4 text-popover-foreground">
             <code className="font-mono text-xs">bg-popover</code>
-            <p className="text-sm text-muted-foreground">Menús y popovers</p>
+            <p className="text-sm text-muted-foreground"><T>Menus and popovers</T></p>
           </div>
         </div>
         <p className="text-sm text-muted-foreground">Anidadas: background, card dentro y popover dentro de card.</p>
@@ -86,10 +87,9 @@ export function ElevationSection() {
       </div>
 
       <div className="grid gap-3">
-        <SubHeading>Superficie del diálogo: A contra B</SubHeading>
+        <SubHeading><T>Dialog surface: A vs B</T></SubHeading>
         <p className="max-w-prose text-sm text-muted-foreground">
-          Ambas maquetas son estáticas y tienen el mismo contenido, tamaño, borde, sombra y overlay. Solo cambia la
-          superficie. mt-dialog usa ahora la opción B (bg-popover text-popover-foreground).
+          <T>Both mockups share the same content, dimensions, border, shadow and overlay. Only the surface changes. mt-dialog uses option B (bg-popover text-popover-foreground).</T>
         </p>
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="grid min-w-0 gap-2">

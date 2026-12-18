@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/language";
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
@@ -20,9 +21,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
-        <ThemeProvider><Header><SiteSearch english /></Header>{children}<Footer/></ThemeProvider>
+        <LanguageProvider><ThemeProvider><Header><SiteSearch /></Header>{children}<Footer/></ThemeProvider></LanguageProvider>
       </body>
     </html>
   );

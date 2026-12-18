@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Button } from "@/registry/mt-ui/mt-button";
 
 import { DialogDemo } from "../dialog-demo";
@@ -7,11 +8,11 @@ export function StatesSection() {
   return (
     <Section
       id="estados"
-      title="Foco y estados"
-      description="Los botones de la primera fila son mt-button reales: pasá el mouse, usá Tab para ver el foco visible y probá Enter o Espacio. La fila de simulaciones fuerza las clases de hover y foco para poder compararlas sin interactuar."
+      title="Focus and states"
+      description="Hover over the buttons, use Tab to focus them and press Enter or Space. The simulations force hover and focus styles for comparison."
     >
       <div className="grid gap-3">
-        <SubHeading>Estados reales</SubHeading>
+        <SubHeading><T>Interactive states</T></SubHeading>
         <div className="flex flex-wrap items-center gap-3">
           <Button>Default</Button>
           <Button variant="outline">Outline</Button>
@@ -23,12 +24,12 @@ export function StatesSection() {
       </div>
 
       <div className="grid gap-3">
-        <SubHeading>Simulaciones visuales (clases forzadas)</SubHeading>
+        <SubHeading><T>Visual simulations (forced classes)</T></SubHeading>
         <div className="flex flex-wrap items-center gap-3">
-          <Button className="bg-primary/90">Default · hover simulado</Button>
-          <Button variant="outline" className="bg-accent text-accent-foreground">Outline · hover simulado</Button>
-          <Button className="outline-2 outline-offset-2 outline-ring">Default · foco simulado</Button>
-          <Button variant="outline" className="outline-2 outline-offset-2 outline-ring">Outline · foco simulado</Button>
+          <Button className="bg-primary/90"><T>Default · simulated hover</T></Button>
+          <Button variant="outline" className="bg-accent text-accent-foreground"><T>Outline · simulated hover</T></Button>
+          <Button className="outline-2 outline-offset-2 outline-ring"><T>Default · simulated focus</T></Button>
+          <Button variant="outline" className="outline-2 outline-offset-2 outline-ring"><T>Outline · simulated focus</T></Button>
         </div>
       </div>
 

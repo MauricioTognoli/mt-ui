@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import { useState } from "react";
 import { Button, type ButtonProps } from "@/registry/mt-ui/mt-button";
@@ -30,7 +31,7 @@ type State = ReturnType<typeof usePlayground>;
 function textField(label: string, value: string, change: (next: string) => void) {
   return (
     <label className="grid min-w-0 gap-1">
-      {label}
+      <T>{label}</T>
       <input className={field} value={value} onChange={(event) => change(event.target.value)} />
     </label>
   );
@@ -39,7 +40,7 @@ function textField(label: string, value: string, change: (next: string) => void)
 function choice<T extends string>(label: string, value: T, options: T[], change: (next: T) => void) {
   return (
     <label className="grid gap-1">
-      {label}
+      <T>{label}</T>
       <select className={field} value={value} onChange={(event) => change(options[event.target.selectedIndex])}>
         {options.map((option) => <option key={option}>{option}</option>)}
       </select>
@@ -51,7 +52,7 @@ function check(label: string, value: boolean, change: (next: boolean) => void) {
   return (
     <label className="flex items-center gap-2">
       <input type="checkbox" className={focus} checked={value} onChange={(event) => change(event.target.checked)} />
-      {label}
+      <T>{label}</T>
     </label>
   );
 }
@@ -60,7 +61,7 @@ export function PlaygroundControls({ state, isDialog }: { state: State; isDialog
   const { button, setButton, dialog, setDialog } = state;
   return (
     <fieldset className="min-w-0 space-y-3 text-sm">
-      <legend className="font-semibold">Configure {isDialog ? "Dialog" : "Button"}</legend>
+      <legend className="font-semibold"><T>Configure</T> {isDialog ? "Dialog" : "Button"}</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         {isDialog ? <>
           {textField("Trigger label", dialog.trigger, (trigger) => setDialog({ ...dialog, trigger }))}
@@ -77,9 +78,9 @@ export function PlaygroundControls({ state, isDialog }: { state: State; isDialog
           {check("Disabled", button.disabled, (disabled) => setButton({ ...button, disabled }))}
         </>}
       </div>
-      <p className="text-muted-foreground">Blank labels and titles use their defaults. Changes stay on this page.</p>
+      <p className="text-muted-foreground"><T>Blank labels and titles use their defaults. Changes stay on this page.</T></p>
       <button type="button" className={field} onClick={() => isDialog ? setDialog(dialogDefaults) : setButton(buttonDefaults)}>
-        Reset settings
+        <T>Reset settings</T>
       </button>
     </fieldset>
   );

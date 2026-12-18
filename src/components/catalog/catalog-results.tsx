@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Sample } from '../studio';
 import Link from "next/link";
 
@@ -22,11 +23,11 @@ export function CatalogResults({ items }: { items: CatalogSummary[] }) {
               </Link>
             </h2>
             {item.experimental ? <span className={badgeClass}>Experimental</span> : null}
-            {item.isNew ? <span className={badgeClass}>New</span> : null}
+            {item.isNew ? <span className={badgeClass}><T>New</T></span> : null}
           </div>
-          <p className="text-sm text-muted-foreground">{item.description}</p>
+          <p className="text-sm text-muted-foreground"><T>{item.description}</T></p>
           <div className="mt-auto flex flex-col gap-2">
-            <p className="text-xs font-medium text-muted-foreground">{item.categoryTitle}</p>
+            <p className="text-xs font-medium text-muted-foreground"><T>{item.categoryTitle}</T></p>
             {item.tags.length > 0 ? (
               <ul aria-label="Tags" className="flex flex-wrap gap-2">
                 {item.tags.map((tag) => (

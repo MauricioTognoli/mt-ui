@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Measured, RootVar } from "./measured";
 import { Section, SubHeading } from "./section";
 import { baseRadius } from "./tokens";
@@ -42,11 +43,11 @@ export function SpacingSection() {
   return (
     <Section
       id="espaciado"
-      title="Espaciado y tamaños"
-      description="Escala de Tailwind (1 unidad = 0.25 rem) con los valores que usan los componentes. Los px y rem se miden en el navegador con el tamaño raíz efectivo."
+      title="Spacing and sizes"
+      description="Tailwind scale (1 unit = 0.25 rem). Pixel and rem values are measured using the browser’s current root size."
     >
       <div className="grid gap-3">
-        <SubHeading>Escala de espaciado</SubHeading>
+        <SubHeading><T>Spacing scale</T></SubHeading>
         <ul className="grid gap-3">
           {spacing.map((item) => (
             <li key={item.token} className="grid min-w-0 gap-1 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center sm:gap-4">
@@ -60,7 +61,7 @@ export function SpacingSection() {
       </div>
 
       <div className="grid gap-3">
-        <SubHeading>Alturas de control</SubHeading>
+        <SubHeading><T>Control heights</T></SubHeading>
         <ul className="grid gap-3">
           {controls.map((item) => (
             <li key={item.label} className="grid min-w-0 gap-1">
@@ -72,7 +73,7 @@ export function SpacingSection() {
       </div>
 
       <div className="grid gap-3">
-        <SubHeading>Tamaños de ícono</SubHeading>
+        <SubHeading><T>Icon sizes</T></SubHeading>
         <ul className="flex flex-wrap gap-6">
           {icons.map((item) => (
             <li key={item.label} className="grid min-w-0 gap-1">
@@ -95,7 +96,7 @@ export function RadiusSection() {
   return (
     <Section
       id="radios"
-      title="Radios"
+      title="Radii"
       description={
         <>
           Escala derivada de <RootVar name="--radius" /> (base en registry.json: {baseRadius}). El radio efectivo se lee del

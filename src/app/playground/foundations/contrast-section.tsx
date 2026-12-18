@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { contrastKinds, contrastPairs, measurePair, type ContrastPair } from "../../../../scripts/lib/contrast-pairs.mjs";
 
 import { Section } from "./section";
@@ -27,7 +28,7 @@ function Sample({ pair }: { pair: ContrastPair }) {
           className={`rounded-sm px-2 py-1 ${pair.kind === "large-text" ? "text-2xl font-semibold" : "text-sm"}`}
           style={{ background: bg, color: `var(--${pair.fg})` }}
         >
-          Texto de ejemplo
+          <T>Sample text</T>
         </span>
       </span>
     );
@@ -51,16 +52,16 @@ function ContrastTable({ mode, tokens }: { mode: "claro" | "oscuro"; tokens: Rec
   return (
     <div className="overflow-x-auto rounded-lg border">
       <table className="w-full min-w-176 border-collapse text-left text-sm">
-        <caption className="sr-only">Pares de contraste en el tema {mode}</caption>
+        <caption className="sr-only"><T>Contrast pairs for theme</T> {mode}</caption>
         <thead className="bg-muted text-xs text-muted-foreground">
           <tr>
-            <th scope="col" className="p-2 font-medium">Muestra</th>
+            <th scope="col" className="p-2 font-medium"><T>Sample</T></th>
             <th scope="col" className="p-2 font-medium">Foreground</th>
             <th scope="col" className="p-2 font-medium">Background</th>
-            <th scope="col" className="p-2 font-medium">Relación</th>
-            <th scope="col" className="p-2 font-medium">Umbral</th>
-            <th scope="col" className="p-2 font-medium">Resultado</th>
-            <th scope="col" className="p-2 font-medium">Tipo</th>
+            <th scope="col" className="p-2 font-medium"><T>Ratio</T></th>
+            <th scope="col" className="p-2 font-medium"><T>Threshold</T></th>
+            <th scope="col" className="p-2 font-medium"><T>Result</T></th>
+            <th scope="col" className="p-2 font-medium"><T>Type</T></th>
           </tr>
         </thead>
         <tbody>
@@ -104,8 +105,8 @@ export function ContrastSection() {
   return (
     <Section
       id="contraste"
-      title="Contraste"
-      description="Cada fila se mide con el mismo módulo y la misma lista de pares que pnpm test:theme (scripts/lib/contrast-pairs.mjs). Las transparencias se componen en espacio sRGB, como hace el navegador."
+      title="Contrast"
+      description="These checks use the same pairs as pnpm test:theme (scripts/lib/contrast-pairs.mjs). Transparent colors are composited in sRGB, as in the browser."
     >
       <div className="dark:hidden">
         <ContrastTable mode="claro" tokens={lightTokens} />
@@ -115,7 +116,7 @@ export function ContrastSection() {
       </div>
 
       <div className="grid gap-3 rounded-lg border bg-card p-4 text-sm text-card-foreground">
-        <h3 className="text-lg leading-snug font-semibold">Limitaciones conocidas</h3>
+        <h3 className="text-lg leading-snug font-semibold"><T>Known limitations</T></h3>
         <ul className="grid list-disc gap-2 pl-5">
           <li>
             <strong className="font-medium">mt-warning</strong> solo es válido como relleno con
@@ -129,12 +130,12 @@ export function ContrastSection() {
             límite de un control lo da input, no border.
           </li>
         </ul>
-        <h3 className="text-lg leading-snug font-semibold">No medido</h3>
+        <h3 className="text-lg leading-snug font-semibold"><T>Not measured</T></h3>
         <ul className="grid list-disc gap-2 pl-5 text-muted-foreground">
-          <li>Texto deshabilitado (opacity-50): exento por WCAG, no se calcula.</li>
-          <li>Overlay bg-black/50 del diálogo y el contenido que queda detrás.</li>
-          <li>Placeholders y selección de texto, que dependen del navegador.</li>
-          <li>Estados hover de variantes que todavía no existen (destructive, success, info).</li>
+          <li><T>Disabled text (opacity-50) is exempt under WCAG.</T></li>
+          <li><T>Dialog overlay bg-black/50 and content behind it.</T></li>
+          <li><T>Browser-dependent placeholders and text selection.</T></li>
+          <li><T>Hover states of future variants (destructive, success, info).</T></li>
         </ul>
       </div>
     </Section>

@@ -1,9 +1,9 @@
 "use client";
+import { useLanguage } from "@/components/language";
 
 import * as React from "react";
 import { useTheme } from "next-themes";
 
-type Locale = "es" | "en";
 
 const copy = {
   es: {
@@ -30,7 +30,8 @@ const copy = {
 
 const subscribe = () => () => {};
 
-export function ThemeSwitcher({ locale = "es" }: { locale?: Locale }) {
+export function ThemeSwitcher() {
+  const { language: locale } = useLanguage();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const text = copy[locale];
   const mounted = React.useSyncExternalStore(

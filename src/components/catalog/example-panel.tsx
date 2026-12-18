@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useRegistryBase } from "@/components/registry-command";
@@ -35,8 +36,8 @@ export function Snippet({ text, label }: { text: string; label: string }) {
         <code>{text}</code>
       </pre>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" className={control} onClick={copy}>Copy {label}</button>
-        <span role="status" className="text-sm">{message}</span>
+        <button type="button" className={control} onClick={copy}><T>Copy</T> <T>{label}</T></button>
+        <span role="status" className="text-sm"><T>{message}</T></span>
       </div>
     </div>
   );
@@ -70,21 +71,21 @@ export function ExamplePanel({ examples, initial, draft, registryBase }: {
   return (
     <>
       <section aria-labelledby="examples" className="grid min-w-0 gap-3">
-        <h2 id="examples" className="text-lg font-semibold">Examples</h2>
+        <h2 id="examples" className="text-lg font-semibold"><T>Examples</T></h2>
         <ul className="flex flex-wrap gap-3">
           {examples.map((example) => (
             <li key={example.id} className="flex flex-col items-start gap-1">
               <button type="button" className={control} aria-pressed={active.id === example.id}
-                onClick={() => { setEditing(false); setSelected(example.id); }}>{example.title}</button>
-              <span className="text-sm text-muted-foreground">{example.description}</span>
+                onClick={() => { setEditing(false); setSelected(example.id); }}><T>{example.title}</T></button>
+              <span className="text-sm text-muted-foreground"><T>{example.description ?? ""}</T></span>
             </li>
           ))}
         </ul>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={control} aria-pressed={!editing && !showCode}
-            onClick={() => { setEditing(false); setShowCode(false); }}>Preview</button>
+            onClick={() => { setEditing(false); setShowCode(false); }}><T>Preview</T></button>
           <button type="button" className={control} aria-pressed={!editing && showCode}
-            onClick={() => { setEditing(false); setShowCode(true); }}>Code</button>
+            onClick={() => { setEditing(false); setShowCode(true); }}><T>Code</T></button>
           {configurable && <button type="button" className={control} aria-pressed={editing}
             onClick={() => setEditing(true)}>Playground</button>}
         </div>
@@ -98,25 +99,25 @@ export function ExamplePanel({ examples, initial, draft, registryBase }: {
       </section>
       {!draft && (
         <section aria-labelledby="install" className="grid min-w-0 gap-3">
-          <h2 id="install" className="text-lg font-semibold">Installation</h2>
-          <p>Run in a Tailwind CSS v4 project initialized with shadcn. The example uses the default @/components/ui alias.</p>
-          <label>Package manager{" "}
+          <h2 id="install" className="text-lg font-semibold"><T>Installation</T></h2>
+          <p><T>Run in a Tailwind CSS v4 project initialized with shadcn. The example uses the default @/components/ui alias.</T></p>
+          <label><T>Package manager</T>{" "}
             <select className="rounded-md border bg-background p-2" value={manager}
               onChange={(event) => setManager(event.target.value as keyof typeof runners)}>
               {Object.keys(runners).map((name) => <option key={name}>{name}</option>)}
             </select>
           </label>
           <details>
-            <summary>First time using shadcn?</summary>
-            <p>From your Tailwind CSS v4 project root, run this once. Review the generated components.json aliases and global CSS path. Skip this step if shadcn is already configured.</p>
+            <summary><T>First time using shadcn?</T></summary>
+            <p><T>From your Tailwind CSS v4 project root, run this once. Review the generated components.json aliases and global CSS path. Skip this step if shadcn is already configured.</T></p>
             <Snippet key={manager} label="setup command" text={runners[manager] + " shadcn@latest init"} />
           </details>
-          <p>Run the add command below while this site is reachable from your terminal. Then copy {editing ? "the generated JSX" : "the selected example from Code"} into a TSX file. Adjust imports if you use a custom alias.</p>
-          {urls.length > 1 && <p>This example also uses {active.ids.slice(1).join(", ")}. Choose one command.</p>}
+          <p><T>Run the add command below while this site is reachable from your terminal. Then copy</T> <T>{editing ? "the generated JSX" : "the selected example from Code"}</T> <T>into a TSX file. Adjust imports if you use a custom alias.</T></p>
+          {urls.length > 1 && <p><T>This example also uses</T> {active.ids.slice(1).join(", ")}<T>. Choose one command.</T></p>}
           {registry && <Snippet key={prefix + active.id} text={prefix + urls.join(" ")} label="install command" />}
           {registry && urls.length > 1 && (
             <details>
-              <summary>Install {active.ids[0]} only</summary>
+              <summary><T>Install</T> {active.ids[0]} <T>only</T></summary>
               <Snippet key={prefix} text={prefix + urls[0]} label="component command" />
             </details>
           )}

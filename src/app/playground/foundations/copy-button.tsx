@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import { copyText } from "@/lib/copy-text";
 import * as React from "react";
@@ -42,7 +43,7 @@ export function CopyButton({
       <span role="status" className="shrink-0 text-xs text-muted-foreground">
         {status === "copied" ? "Copiado" : ""}
         {status === "error" ? (
-          <span className="text-destructive">No se pudo copiar</span>
+          <span className="text-destructive"><T>Copy failed</T></span>
         ) : null}
       </span>
     </span>

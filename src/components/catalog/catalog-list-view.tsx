@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Link from "next/link";
 
 import { kindRoutes, listHref } from "@/catalog/lib/routes";
@@ -23,19 +24,19 @@ export function CatalogListView({
   const active = categories.find((category) => category.id === requested);
   const visible = requested ? filterByCategory(items, requested) : items;
   const noun = kindRoutes[kind].noun;
-  const count = `${visible.length} ${noun}${visible.length === 1 ? "" : "s"}`;
+  const count = <>{visible.length} <T>{noun + (visible.length === 1 ? "" : "s")}</T></>;
 
   return (
     <div className="flex flex-col gap-6">
       <CategoryFilter kind={kind} categories={categories} active={requested} />
       <p role="status" className="text-sm text-muted-foreground">
         {requested && !active ? `There is no category "${requested}" with ${noun}s.` : count}
-        {active ? ` in ${active.title}` : null}
+        {active ? <> <T>in</T> <T>{active.title}</T></> : null}
         {requested ? (
           <>
             {" · "}
             <Link href={listHref(kind)} className={linkClass}>
-              Clear filter
+              <T>Clear filter</T>
             </Link>
           </>
         ) : null}

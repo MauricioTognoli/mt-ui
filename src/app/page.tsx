@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { Studio } from "@/components/studio";
@@ -20,24 +21,24 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="home" lang="en">
+    <main className="home">
       {origin && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "WebSite", name: title, url: origin + "/", description,
       }).replaceAll("<", "\\u003c") }} />}
       <section className="hero">
-        <small>MT UI　 /　 OPEN CODE</small>
-        <h1>Build interfaces<em>your way<span>.</span></em></h1>
-        <p>Accessible React components. Copy, customize, ship.</p>
-        <div className="actions"><Link href="/components">Browse components <ArrowUpRight/></Link><Link href="/playground"><SquareTerminal/> Playground</Link></div>
+        <small><T>MT UI　 /　 OPEN CODE</T></small>
+        <h1><T>Build interfaces</T><em><T>your way</T><span>.</span></em></h1>
+        <p><T>Accessible React components. Copy, customize, ship.</T></p>
+        <div className="actions"><Link href="/components"><T>Browse components</T> <ArrowUpRight/></Link><Link href="/playground"><SquareTerminal/> Playground</Link></div>
       </section>
       <div className="frame shelf">
-        <div className="row"><h2>Make it <em>yours.</em></h2><Link href="/playground">Open playground ↗</Link></div>
-        <p>Change a prop. See the result. Copy the JSX.</p>
+        <div className="row"><h2><T>Make it</T> <em><T>yours.</T></em></h2><Link href="/playground"><T>Open playground ↗</T></Link></div>
+        <p><T>Change a prop. See the result. Copy the JSX.</T></p>
         <Studio home base={getRegistryUrl()}/>
         <section className="shelf agents">
-          <h2>Bring MT UI to <em>your agent.</em></h2>
-          <p>Component APIs, examples and installation guides in plain text.</p>
-          <div className="actions"><CopyAction label="Copy llms.txt URL" value="/llms.txt" url/><Link href="/llms-full.txt">Full reference</Link></div>
+          <h2><T>Bring MT UI to</T> <em><T>your agent.</T></em></h2>
+          <p><T>Component APIs, examples and installation guides in plain text.</T></p>
+          <div className="actions"><CopyAction label="Copy llms.txt URL" value="/llms.txt" url/><Link href="/llms-full.txt"><T>Full reference</T></Link></div>
         </section>
       </div>
     </main>

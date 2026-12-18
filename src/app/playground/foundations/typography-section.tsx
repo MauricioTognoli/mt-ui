@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { Measured } from "./measured";
 import { Section, SubHeading } from "./section";
 
@@ -34,8 +35,8 @@ export function TypographySection() {
   return (
     <Section
       id="tipografia"
-      title="Tipografía"
-      description="Geist y Geist Mono se cargan solo en este sitio. Los componentes instalables heredan la fuente de la aplicación. Los ejemplos usan párrafos para no alterar la jerarquía de encabezados de la página."
+      title="Typography"
+      description="Geist and Geist Mono load only on this site. Installed components inherit your app font. These samples use paragraphs to preserve the page heading order."
     >
       <div className="grid gap-3">
         <SubHeading>Roles</SubHeading>
@@ -57,7 +58,7 @@ export function TypographySection() {
       </div>
 
       <div className="grid gap-3">
-        <SubHeading>Familias y pesos</SubHeading>
+        <SubHeading><T>Families and weights</T></SubHeading>
         <div className="grid gap-4 md:grid-cols-2">
           <div className="grid gap-3 rounded-lg border p-4">
             <p className="text-sm font-medium">Geist (font-sans)</p>

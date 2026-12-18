@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Link from "next/link";
 
 import { linkClass } from "./classes";
@@ -16,11 +17,11 @@ export function CatalogBreadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
             {index > 0 ? <span aria-hidden="true">/</span> : null}
             {crumb.href ? (
               <Link href={crumb.href} className={`py-1 ${linkClass}`}>
-                {crumb.label}
+                <T>{crumb.label}</T>
               </Link>
             ) : (
               <span aria-current="page" className="py-1 font-medium text-foreground">
-                {crumb.label}
+                <T>{crumb.label}</T>
               </span>
             )}
           </li>

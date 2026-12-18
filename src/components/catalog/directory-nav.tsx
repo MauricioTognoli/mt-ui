@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -20,7 +21,7 @@ export function DirectoryNav({ sections }: { sections: Sections }) {
       <Link href={href} aria-current={href === current ? "page" : undefined}
         onNavigate={() => setExpanded(false)}
         className={linkClass + " block py-1.5 aria-[current]:underline"}>
-        {title}
+        <T>{title}</T>
       </Link>
     );
   }
@@ -35,7 +36,7 @@ export function DirectoryNav({ sections }: { sections: Sections }) {
       }}>
       <button ref={trigger} type="button" aria-controls="directory" aria-expanded={expanded}
         className="rounded border px-3 py-2 lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" onClick={() => setExpanded(!expanded)}>
-        Browse library
+        <T>Browse library</T>
       </button>
       <nav id="directory" aria-label="Library index" className={expanded ? "grid gap-5" : "hidden gap-5 lg:grid"}>
         {sections.map(({ path, label, groups }) => (

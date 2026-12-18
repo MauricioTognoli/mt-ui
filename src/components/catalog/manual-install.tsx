@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getPublicItemById } from "@/catalog/lib/queries";
@@ -18,9 +19,9 @@ export async function ManualInstall({ ids }: { ids: string[] }) {
 
   return (
     <details>
-      <summary>Manual installation for this example</summary>
+      <summary><T>Manual installation for this example</T></summary>
       <div className="grid min-w-0 gap-3 py-3">
-        <p>Use a shadcn project with the cn helper in @/lib/utils. Install the packages below, then create each file in @/components/ui.</p>
+        <p><T>Use a shadcn project with the cn helper in @/lib/utils. Install the packages below, then create each file in @/components/ui.</T></p>
         {packages.size > 0 && <Snippet label="dependencies" text={"npm install " + [...packages].join(" ")} />}
         {files.map(({ name, source }) => (
           <div key={name} className="grid min-w-0 gap-2">
@@ -29,7 +30,7 @@ export async function ManualInstall({ ids }: { ids: string[] }) {
           </div>
         ))}
         {css && <>
-          <p>Add these animation variables and keyframes to your global Tailwind stylesheet.</p>
+          <p><T>Add these animation variables and keyframes to your global Tailwind stylesheet.</T></p>
           <Snippet label="CSS" text={css} />
         </>}
       </div>

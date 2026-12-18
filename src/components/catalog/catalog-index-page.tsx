@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -28,14 +29,14 @@ export function CatalogIndexPage({ kind }: { kind: ContentKind }) {
     <main className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-8 md:px-8">
       <CatalogBreadcrumbs crumbs={[{ label: "Home", href: "/" }, { label }]} />
       <header className="flex flex-col gap-2">
-        <h1 className="display" aria-label={label}>Browse <em>{label.toLowerCase()}.</em></h1>
-        <p className="max-w-prose text-muted-foreground">{intro[kind]}</p>
+        <h1 className="display"><T>Browse</T> <em><T>{label.toLowerCase()}</T>.</em></h1>
+        <p className="max-w-prose text-muted-foreground"><T>{intro[kind]}</T></p>
       </header>
       {items.length === 0 ? (
         <div className="flex flex-col items-start gap-3 rounded-lg border border-dashed p-6">
-          <p className="font-medium">No {noun}s have been published yet.</p>
+          <p className="font-medium"><T>{`No ${noun}s have been published yet.`}</T></p>
           <Link href={other.path} className={`text-sm ${linkClass}`}>
-            Browse {other.label.toLowerCase()}
+            <T>{`Browse ${other.label.toLowerCase()}`}</T>
           </Link>
         </div>
       ) : (
@@ -45,7 +46,7 @@ export function CatalogIndexPage({ kind }: { kind: ContentKind }) {
           <CatalogList kind={kind} items={items} categories={filterCategories} />
         </Suspense>
       )}
-      <div className="row border-t pt-8"><h2>Start with the basics.</h2><Link href="/playground/foundations">Foundations →</Link></div>
+      <div className="row border-t pt-8"><h2><T>Start with the basics.</T></h2><Link href="/playground/foundations"><T>Foundations →</T></Link></div>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { T } from "@/components/language";
 import Link from "next/link";
 
 import { listHref } from "@/catalog/lib/routes";
@@ -21,7 +22,7 @@ export function CategoryFilter({
       <ul className="flex flex-wrap gap-2">
         <li>
           <Link href={listHref(kind)} aria-current={active ? undefined : "true"} className={pillClass}>
-            All
+            <T>All</T>
           </Link>
         </li>
         {categories.map((category) => (
@@ -31,7 +32,7 @@ export function CategoryFilter({
               aria-current={active === category.id ? "true" : undefined}
               className={pillClass}
             >
-              {category.title}
+              <T>{category.title}</T>
             </Link>
           </li>
         ))}

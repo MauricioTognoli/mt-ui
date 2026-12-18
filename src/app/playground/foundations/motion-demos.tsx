@@ -1,4 +1,5 @@
 "use client";
+import { T } from "@/components/language";
 
 import * as React from "react";
 
@@ -51,7 +52,7 @@ export function MotionDemos() {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setMoved((value) => !value)} aria-pressed={moved}>
-          Reproducir
+          <T>Play</T>
         </Button>
         <output data-testid="reduced-motion" className="text-sm text-muted-foreground">
           prefers-reduced-motion: {reduced ? "reduce (activo, sin animaciones)" : "no-preference"}
@@ -59,7 +60,7 @@ export function MotionDemos() {
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <div className="grid gap-2">
-          <h3 className="text-sm font-medium">Duraciones (ease-out)</h3>
+          <h3 className="text-sm font-medium"><T>Durations (ease-out)</T></h3>
           <ul className="grid gap-3">
             {durations.map((item) => (
               <Track
@@ -72,7 +73,7 @@ export function MotionDemos() {
           </ul>
         </div>
         <div className="grid gap-2">
-          <h3 className="text-sm font-medium">Curvas (300 ms)</h3>
+          <h3 className="text-sm font-medium"><T>Curves (300 ms)</T></h3>
           <ul className="grid gap-3">
             {easings.map((item) => (
               <Track
