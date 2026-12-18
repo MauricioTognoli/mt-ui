@@ -131,10 +131,10 @@ html:not(.dark) :is(.hero,.agents):before{filter:invert(1) hue-rotate(180deg);op
 .brand-mark {
   display:block;
   width:3.12em;
-  aspect-ratio:1580/820;
+  aspect-ratio:740/382;
   background:url("/mt-ui.svg") center/contain no-repeat;
 }
-html:not(.dark) .brand-mark {filter:brightness(.5) saturate(2)}
+.dark .brand-mark {background-image:url("/mt-ui-dark.svg")}
 .language {
   position:relative;
   display:flex;
@@ -158,3 +158,32 @@ html:lang(es) .hero em {font-size:1.46em}
 
 html:lang(es) .hero em {margin-top:-.08em}
 @media(min-width:1151px){html:lang(es) .find {width:34%}}
+
+.hero { overflow:clip }
+.wave-control {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .hero::before {
+    animation:wave-drift 22s ease-in-out infinite;
+    mask-image:linear-gradient(transparent,black 14% 85%,transparent);
+  }
+  .hero:has(.wave-control[data-paused="true"])::before {animation-play-state:paused}
+  .wave-control {
+    position:absolute;
+    right:max(5.5%,calc((100% - 1280px)/2));
+    bottom:24px;
+    display:grid;
+    place-items:center;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--dim);
+  }
+  .wave-control:hover {color:var(--lilac)}
+}
+@keyframes wave-drift {
+  0%,100% { transform:scale(1.06) translate(-2%,0) }
+  33% { transform:scale(1.13) translate(2%,3%) rotate(-1deg) }
+  68% { transform:scale(1.09) translate(1%,-2.5%) rotate(1deg) }
+}

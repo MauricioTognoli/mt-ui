@@ -1,3 +1,4 @@
+import { WaveControl } from "@/components/wave-control";
 import { T } from "@/components/language";
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
@@ -30,6 +31,7 @@ export default function Home() {
         <h1><T>Build interfaces</T><em><T>your way</T><span>.</span></em></h1>
         <p><T>Accessible React components. Copy, customize, ship.</T></p>
         <div className="actions"><Link href="/components"><T>Browse components</T> <ArrowUpRight/></Link><Link href="/playground"><SquareTerminal/> Playground</Link></div>
+        <WaveControl/>
       </section>
       <div className="frame shelf">
         <div className="row"><h2><T>Make it</T> <em><T>yours.</T></em></h2><Link href="/playground"><T>Open playground ↗</T></Link></div>
